@@ -79,7 +79,8 @@ public class ReminderController {
 	@Qualifier("objectMapper2")
 	private ObjectMapper objectMapper;
 
-	@GetMapping("/reminderList")
+	//@GetMapping("/reminderList")
+	@PostMapping("/reminderList")
 	public String reminderList(@ModelAttribute Reminder reminder, Model model, HttpServletRequest httpServletRequest)
 			throws RestClientException, URISyntaxException, JsonProcessingException {
 

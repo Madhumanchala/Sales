@@ -51,7 +51,7 @@
 										<h5 class="mb-0">Annual Country Target</h5>
 										<div class="right-nav ">
 					                      <ul>
-					                        <li><a class="btn btn-secondary add-new btn-primary" href="targetList"><i
+					                        <li><a class="btn btn-secondary add-new btn-primary" href="#" onclick="submitTargetForm()" ><i
 					                              class="bx bx-arrow-back me-1"></i> Back </a> </li>
 					                      </ul>
 					                    </div>
@@ -75,7 +75,6 @@
                             <label class="form-label" for="financialYear">Financial Year </label>
                             <select class="form-control form-select select2" name="financialYear" id="financialYear">
                               <option disabled selected> Select </option>
-                              <option> 2024-25 </option>
                               <option> 2025-26 </option>
                             </select>
                           </div>
@@ -427,6 +426,18 @@
 	</script>
 
 		<script>
+		
+		function submitTargetForm() {
+		    // Create a form dynamically and submit it as a POST request
+		    var form = document.createElement('form');
+		    form.method = 'POST';
+		    form.action = 'targetList';  // Ensure this matches the URL in your @PostMapping
+
+		    document.body.appendChild(form);
+		    form.submit();  // Submit the form
+		}
+		
+		
     function checkForZHAndBDE(zoneId, zoneName,zhExists,bdeExists) {
     	var zh=zhExists;
     	var bde=bdeExists

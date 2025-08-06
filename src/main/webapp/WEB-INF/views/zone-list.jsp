@@ -40,15 +40,7 @@
 									<div
 										class="card-header d-flex align-items-center justify-content-between mb-0">
 										<h5 class="mb-0">Zone List</h5>
-										<!-- <div class="right-nav ">
-											<ul>
-												<li><a class="btn btn-secondary add-new btn-primary"
-													href="createLeads"> <i class="bx bx-plus me-1"></i> Add
-														Zone
-												</a></li>
-											</ul>
-										</div> -->
-
+		
 										<div class="col-lg-6 col-md-6 col-sm-6">
 
 											<span class="addClient" data-bs-toggle="modal"
@@ -60,63 +52,29 @@
 
 									</div>
 
-									<%-- <div class="table-responsive1">
-										<div id="no-more-tables">
-											<table id="leadList" class="table tablelist leadList"
-												style="width: 100%;">
-												<thead>
-													<tr>
-														<th>Available Zones</th>
-														<th>Action</th>
-															
-													</tr>
-												</thead>
-												<tbody>
-													<c:forEach items="${zoneList}" var="lead">
-														<tr style="cursor: pointer;">
-															<td data-title="Lead Name">${lead.zoneName}</td>
-														</tr>
-														
-													</c:forEach>
-													
-												</tbody>
-											</table>
-										</div>
-
-									</div> --%>
-									
 										<div class="table-responsive1">
 									<div id="no-more-tables">
 								<table id="reminderList" class="table tablelist leadList" style="width: 100%;" >
 											<thead>
 												<tr>
 													<th>zoneName </th>
-												
-													<th>Action</th>
+													<!-- <th>Action</th> -->
 												</tr>
 											</thead>
 											<tbody>
-												<c:forEach items="${zoneList}" var="r">
-												
+												<c:forEach items="${allZones}" var="r">
+												<tr>
 														<td data-title="zoneName">${r.zoneName}</td>
 														
-														<td data-title="Action">
-														<%-- <span class="edit"
-															data-bs-toggle="modal" data-bs-target="#editRemindermodalLabel"
-															data-id="${r.id}"> <a href="#"
-																data-bs-toggle="tooltip" data-bs-placement="top"
-																title="Edit"> <i class="bx bx-edit-alt me-1"></i>
-															</a>
-														</span> --%>
-														<span class="Delete"
-																data-id="${r.id}"> <a href="#"
-																	data-bs-toggle="tooltip" data-bs-placement="top"
-																	title="Delete"> <i class="bx bx-trash me-1"></i>
-																</a>
-															</span> 
-															
-														</td>
-														</tr>
+											<%-- <td data-title="Action">
+										<div class="d-flex">
+							<div class="form-check form-switch ms-2">
+						      <input class="form-check-input user-status-toggle" data-user-id="${r.id}" type="checkbox" role="switch"  ${r.status eq 1? 'checked':''}  > 
+						      <span class="status-text ms-2">${r.status eq 1 ? 'Active' : 'Inactive'}</span>
+						   </div>
+						   </div>
+						   </td>	 --%>
+						   </tr>
 												</c:forEach>
 											</tbody>
 										</table>
@@ -145,14 +103,13 @@
 									</div>
 									<div class="modal-body">
 										<div class="row">
-
-
 											<div class="col-lg-12 col-md-12 col-sm-12">
 												<div class="form-group">
 													<label class="form-label" for="name">Zone Name </label> <input
 														type="text" class="form-control" id="zoneName"
 														name="zoneName" placeholder="zone Name" />
 													<div id="zoneNameError" class="text-danger mt-2"></div>
+													<div id="suggestion"></div>
 												</div>
 											</div>
 
@@ -178,11 +135,11 @@
 
 
 <!-- Notification Modal -->
-<div class="modal fade" id="notificationModal" tabindex="-6" aria-labelledby="notificationModalLabel" aria-hidden="true">
+ <div class="modal fade" id="notificationModal" tabindex="-6" aria-labelledby="notificationModalLabel" aria-hidden="true">
     <div class="modal-dialog" style="max-width:320px;">
         <div class="modal-content text-center">
             <div class="modal-header justify-content-center">
-                <h5 class="modal-title" id="notificationModalLabel">Notification</h5>
+                <h5 class="modal-title" id="notificationModalLabel"></h5>
               
             </div>
             <div class="modal-body">
@@ -194,6 +151,27 @@
         </div>
     </div>
 </div>
+ 
+ 
+ <!-- Confirmation Modal -->
+<div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 320px;">
+        <div class="modal-content text-center">
+            <div class="modal-header justify-content-center">
+                <h5 class="modal-title" id="confirmationModalLabel"></h5>
+            </div>
+            <div class="modal-body">
+                <p id="confirmationMessage"></p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" id="cancelButton">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmButton">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+ 
+
 
 	<script>
 		$(document).ready(function() {
@@ -234,7 +212,7 @@
 		</script>
 		
 		<script>
-		function validateZoneDetailsForm() {
+		/* function validateZoneDetailsForm() {
 			var zoneName = $("#zoneName").val();
 			var isValid = true;
 
@@ -244,40 +222,198 @@
 				isValid = false;
 			} 
 			return isValid;
-		}
+		} */
 		
 		function showNotificationModal(message) {
 		    $('#notificationMessage').text(message);
 		    $('#notificationModal').modal('show');
 		}
 		
-		$(document).on("click", ".Delete", function(e) {
-		    e.preventDefault(); // Prevent the default action
-		    e.stopPropagation(); // Prevent the row click event
-		    var id = $(this).data("id");
-		   // var reminderDate = $(this).data("reminder-date"); // Get the reminder date
-
-		    deleteZone(id);
-		});
-
-		function deleteZone(id) {
-		    $.ajax({
-		        url: "/sales/deleteZone", // Endpoint for adding one day to the reminder
-		        type: "POST",
-		        contentType: "application/json",
-		        data: JSON.stringify({ "id": id }), 
-		        success: function(result) {
-		              showNotificationModal('ZONE Deleted');
-		           // alert('Added one day to the reminder');
-		          //  location.reload(); // Reload the page to reflect the changes
-		        },
-		        error: function(error) {
-		            console.log(error);
-		              showNotificationModal('Failed to delete');
-		        }
-		    });
-		}
 	</script>
+	
+	<!-- <script type="text/javascript">
+	
+	
+	 $('.user-status-toggle').change(function() {
+		 console.log($(this).attr('data-user-id'));
+		 
+	        
+	        var userId = $(this).attr('data-user-id');
+	        var status = $(this).is(':checked') ? 1 : 0;
+	        
+	        if (status === 0) { // If user is trying to deactivate the zone
+	            // Show a confirmation message
+	            
+	            showNotificationModal('Zone details saved!');
+	            var confirmDeactivate = confirm('Are you sure you want to inactivate this zone? All employees of this zone will be inactivated.');
+
+	            if (!confirmDeactivate) {
+	                // If the user clicks "No", revert the checkbox back to active and exit the function
+	                $(this).prop('checked', true);
+	                return;
+	            }
+	        }
+	        
+	        // Update the status text
+	        var statusText = status === 1 ? 'Active' : 'Inactive';
+	        $(this).siblings('.status-text').text(statusText);
+	        var loginFormObject = {};
+	        loginFormObject['status'] = status;
+	        loginFormObject['id'] = $(this).attr('data-user-id');
+	        
+			$.ajax({
+						url : "changeZoneStatus",
+						type : "POST",
+						dataType : "json",
+						contentType : "application/json; charset=utf-8",
+						data : JSON.stringify(loginFormObject),
+						success : function(result) {
+							console.log(result);
+							
+						},
+						error : function(err) {
+						}
+					});
+	    });
+	
+	</script> -->
+	
+	<script type="text/javascript">
+	
+	function showConfirmationModal(message, onConfirm, onCancel) {
+	    $('#confirmationMessage').text(message);
+
+	    // Show the modal
+	    $('#confirmationModal').modal('show');
+
+	    // Handle Confirm button click
+	    $('#confirmButton').off('click').on('click', function() {
+	        $('#confirmationModal').modal('hide');
+	        if (typeof onConfirm === 'function') {
+	            onConfirm();
+	        }
+	    });
+
+	    // Handle Cancel button click
+	    $('#cancelButton').off('click').on('click', function() {
+	        $('#confirmationModal').modal('hide');
+	        if (typeof onCancel === 'function') {
+	            onCancel();
+	        }
+	    });
+	}
+
+	
+    $('.user-status-toggle').change(function() {
+        console.log($(this).attr('data-user-id'));
+
+        var userId = $(this).attr('data-user-id');
+        var status = $(this).is(':checked') ? 1 : 0;
+
+        if (status === 0) { // If user is trying to deactivate the zone
+            // Show the custom modal and wait for user confirmation
+            showConfirmationModal(
+                'Are you sure you want to inactivate this zone? All employees of this zone will be inactivated.',
+                () => {
+                    // If user confirms deactivation
+                    updateZoneStatus(userId, status, $(this));
+                },
+                () => {
+                    // If user cancels, revert the checkbox back to active
+                    $(this).prop('checked', true);
+                }
+            );
+            return;
+        }
+
+        // If status is active, proceed with updating
+        updateZoneStatus(userId, status, $(this));
+    });
+
+    function updateZoneStatus(userId, status, checkboxElement) {
+        // Update the status text
+        var statusText = status === 1 ? 'Active' : 'Inactive';
+        checkboxElement.siblings('.status-text').text(statusText);
+
+        var loginFormObject = {
+            status: status,
+            id: userId
+        };
+
+        $.ajax({
+            url: "changeZoneStatus",
+            type: "POST",
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(loginFormObject),
+            success: function(result) {
+                console.log(result);
+            },
+            error: function(err) {
+                console.error(err);
+            }
+        });
+    }
+</script>
+
+
+<script type="text/javascript">
+
+function validateZoneDetailsForm(event) { 
+    var zoneName = $("#zoneName").val().trim();
+    var maxLength = 30;
+    var isValid = true;
+
+    $("#zoneNameError").text(""); // Clear previous errors
+
+    // Check if Zone Name is empty
+    if (zoneName === "") {
+        $("#zoneNameError").text("Zone Name is required.").css("color", "red");
+        isValid = false;
+    }
+
+    // If validation fails, prevent form submission
+    if (!isValid) {
+        event.preventDefault();
+    }
+
+    return isValid;
+}
+
+// Real-time validation on input
+$("#zoneName").on("input", function () {
+var name = $(this).val();
+var maxLength = 30;
+
+// Allow only alphabets, parentheses, and spaces
+var cleanedName = name.replace(/[^a-zA-Z()\s]/g, '');
+
+// Auto-correct invalid input
+if (name !== cleanedName) {
+$(this).val(cleanedName);
+$("#suggestion").text("Only alphabets are allowed.").css("color", "red");
+
+// Clear error after 3 seconds
+setTimeout(function () {
+    $("#suggestion").text("");
+}, 3000);
+} 
+// Limit max length
+else if (cleanedName.length > maxLength) {
+$(this).val(cleanedName.substring(0, maxLength));
+$("#suggestion").text("Max " + maxLength + " characters allowed.").css("color", "red");
+
+// Clear error after 3 seconds
+setTimeout(function () {
+    $("#suggestion").text("");
+}, 3000);
+} 
+else {
+$("#suggestion").text(""); // ✅ Clear error when input is valid
+}
+});
+</script>
+	
 	
 
 </body>

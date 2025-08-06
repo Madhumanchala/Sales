@@ -1,4 +1,4 @@
-<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+<!-- <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
         <div class="app-brand demo">
           <a href="dashboard" class="app-brand-link">
             <span class="app-brand-logo demo">
@@ -13,7 +13,7 @@
         <div class="menu-inner-shadow"></div>
 
         <ul class="menu-inner">
-          <!-- Dashboard -->
+          Dashboard
           
           
            <sec:authentication var="user" property="principal" /> 
@@ -55,4 +55,4 @@
           </li> 
           </sec:authorize>
         </ul>
-      </aside>
+      </aside> -->

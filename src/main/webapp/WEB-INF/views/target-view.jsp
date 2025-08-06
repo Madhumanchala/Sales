@@ -46,7 +46,7 @@
                     <h5 class="mb-0">Annual Country Target View</h5> 
 					<div class="right-nav ">
                       <ul>
-                        <li><a class="btn btn-secondary add-new btn-primary" href="targetList"><i
+                        <li><a class="btn btn-secondary add-new btn-primary" href="#" onclick="submitTargetForm()" ><i
                               class="bx bx-arrow-back me-1"></i> Back </a> </li>
                       </ul>
                     </div>
@@ -228,6 +228,16 @@ $(document).ready(function () {
        $(".active").removeClass("active");
        $("#targetnavid").addClass("active");
     });
+   
+   function submitTargetForm() {
+	    // Create a form dynamically and submit it as a POST request
+	    var form = document.createElement('form');
+	    form.method = 'POST';
+	    form.action = 'targetList';  // Ensure this matches the URL in your @PostMapping
+
+	    document.body.appendChild(form);
+	    form.submit();  // Submit the form
+	}
   </script>
   
  <!--  

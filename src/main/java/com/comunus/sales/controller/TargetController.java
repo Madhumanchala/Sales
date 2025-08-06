@@ -81,7 +81,9 @@ public class TargetController {
 	@Qualifier("objectMapper2")
 	private ObjectMapper objectMapper;
 
-	@GetMapping("/targetList")
+	
+//	@PostMapping("/targetList")
+	@PostMapping("/targetList")
 	public String TargetList(@ModelAttribute LoginRequest loginRequest, Model model, LeadStatusResponse leadStatusResponse,
 			HttpServletRequest httpServletRequest)
 			throws RestClientException, URISyntaxException, JsonProcessingException {

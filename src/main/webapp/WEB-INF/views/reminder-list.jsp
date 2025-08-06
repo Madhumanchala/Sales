@@ -374,7 +374,7 @@ $(function() {
  <script type="text/javascript">
  
  
- function validateReminderDetails() {
+/*  function validateReminderDetails() {
 		var remainderDate = $("#remainderDate").val();
 		var Remark = $("#Remark").val(); 
 		var beforeReminder = $("#beforeReminder").val(); 
@@ -396,8 +396,81 @@ $(function() {
 		} 
 		
 		return isValid;
-	}
+	} */
+	
+	
+	 // Improved validation function for Add Personal Reminder
+    function validateReminderDetails() {
+      var remainderDate = $("#addClientManagermodal #remainderDate").val().trim();
+      var remark = $("#addClientManagermodal #Remark").val().trim();
+      var beforeReminder = $("#addClientManagermodal #beforeReminder").val().trim();
+      var isValid = true;
+
+      // Clear previous error messages
+      $("#remainderDateError").text("");
+      $("#RemarkError").text("");
+      $("#beforeReminderError").text("");
+
+      // Validate Reminder Date Time
+      if (remainderDate === "") {
+        $("#remainderDateError").text("Please select a reminder date and time.");
+        isValid = false;
+      }
+
+      // Validate Remark
+      if (remark === "") {
+        $("#RemarkError").text("Please enter a remark.");
+        isValid = false;
+      }
+
+      // Validate Remind Before
+      if (beforeReminder === "" || beforeReminder === "Select") {
+        $("#beforeReminderError").text("Please select option.");
+        isValid = false;
+      }
+      return isValid;
+    }
  
+	
+	 $("#Remark").on("input", function () {
+	        var remark = $(this).val();
+	        var maxLength = 35;
+	        
+	        // Allowed characters: letters, numbers, whitespace, and . , ? ! ' ( ) -
+	        var cleanedRemark = remark.replace(/[^a-zA-Z()\s]/g, '');      // Remove leading and trailing spaces
+
+	        // If cleanedRemark is different, update the field and show suggestion
+	        if (remark !== cleanedRemark) {
+	            $(this).val(cleanedRemark);
+	            $("#RemarkError")
+	                .text("Only letters, numbers, spaces, and . , ? ! ' ( ) - are allowed.")
+	                .css("color", "red");
+	            clearSuggestion("RemarkError");
+	        }
+	        // Enforce maximum length of 35 characters
+	        else if (cleanedRemark.length > maxLength) {
+	            $(this).val(cleanedRemark.substring(0, maxLength));
+	            $("#RemarkError")
+	                .text("Max 35 characters allowed. You entered " + cleanedRemark.length + " characters.")
+	                .css("color", "red");
+	            clearSuggestion("RemarkError");
+	        } else {
+	            $("#RemarkError").text(""); // Clear any error message if valid
+	        }
+	    });
+	 
+	 $("#beforeReminder").on('change', function () {
+         var selectedValue = $(this).val();
+         
+         // If a valid option is selected, clear the error message
+         if (selectedValue !== "") {
+             $("#beforeReminderError").text(""); // Clear error message if valid
+         } else {
+             // Optionally, you can display an error message if the value is empty
+             $("#beforeReminderError").text("Please select option.").css("color", "red");
+         }
+     });
+	 
 	 function saveReminderDetails() {
 	    var formData = $("#reminderDetailsForm").serializeArray();
 

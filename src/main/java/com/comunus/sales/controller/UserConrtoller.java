@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.client.RestClientException;
@@ -78,16 +80,17 @@ public class UserConrtoller {
 	@Qualifier("objectMapper2")
 	private ObjectMapper objectMapper;
 
-	@GetMapping("/leadList")
+	//@GetMapping("/leadList")
 //	@PreAuthorize("hasRole('ROLE_BDE')")
-	public String dashboard(@ModelAttribute LoginRequest loginRequest, Model model,
+	//@PostMapping("/leadList")
+	@RequestMapping(value = "/leadList", method = {RequestMethod.GET, RequestMethod.POST})
+	public String leadlistShow(@ModelAttribute LoginRequest loginRequest, Model model,
 			HttpServletRequest httpServletRequest)
 			throws RestClientException, URISyntaxException, JsonMappingException, JsonProcessingException {
 
 		try {
 			GetLeads getLeads = new GetLeads();
 			getLeads.setUserId((int) httpServletRequest.getSession().getAttribute("userId"));
-
 			
 			WebClientResponse s = myWebClient.post(Configs.urls.get("ShowLeadList").getUrl(), getLeads).block();
 			log.info(s);
@@ -139,7 +142,9 @@ public class UserConrtoller {
 			HttpServletRequest httpServletRequest)
 			throws RestClientException, URISyntaxException, JsonProcessingException {
 		log.info("Inside zonelist Method :::::::::::::");
-		getCommonList(0, model);
+		model.addAttribute("allZones", getAllZones(httpServletRequest));
+
+		//getCommonList(0, model);
 
 		return "zone-list";
 	}
@@ -154,6 +159,50 @@ public class UserConrtoller {
 
 
 		return "project-list";
+	}
+	
+	public List<UserZone> getAllZones(HttpServletRequest httpServletRequest)
+			throws RestClientException, URISyntaxException, JsonProcessingException {
+
+		try {
+			WebClientResponse response = myWebClient.post(Configs.urls.get("getAllZones").getUrl(),"")
+					.block(); 
+			log.info(response.getStatusCode());
+			log.info(response.getBody());
+			ServiceResponseWrapperModel<List<UserZone>> getAllProjectDetailsModel = objectMapper.readValue(
+					response.getBody().toString(),
+					new TypeReference<ServiceResponseWrapperModel<List<UserZone>>>() {
+					});
+			return getAllProjectDetailsModel.getData();
+
+		} catch (WebClientResponseException e) {
+			log.info(e.getStatusCode());
+			log.info(e.getMessage());
+			log.info(e.getResponseBodyAsString());
+		}
+		return null;
+	}
+	
+	public List<ProjectDetailsResponse> getAllProjects(HttpServletRequest httpServletRequest, LoginRequest loginRequest)
+			throws RestClientException, URISyntaxException, JsonProcessingException {
+
+		try {
+			WebClientResponse response = myWebClient.post(Configs.urls.get("getAllProjectType").getUrl(), loginRequest)
+					.block();
+			log.info(response.getStatusCode());
+			log.info(response.getBody());
+			ServiceResponseWrapperModel<List<ProjectDetailsResponse>> getAllProjectDetailsModel = objectMapper.readValue(
+					response.getBody().toString(),
+					new TypeReference<ServiceResponseWrapperModel<List<ProjectDetailsResponse>>>() {
+					});
+			return getAllProjectDetailsModel.getData();
+
+		} catch (WebClientResponseException e) {
+			log.info(e.getStatusCode());
+			log.info(e.getMessage());
+			log.info(e.getResponseBodyAsString());
+		}
+		return null;
 	}
 	
 	@PostMapping("/save-Zone")
@@ -182,27 +231,27 @@ public class UserConrtoller {
 	}
 
 	
-	@PostMapping("/deleteZone")
-	@ResponseBody
-	public String deleteZone(@RequestBody UserZone userZone, HttpServletRequest httpServletRequest)
-			throws RestClientException, URISyntaxException, JsonProcessingException {
-
-	//	UrlMaster urlDetails = Configs.urls.get("addOneDay");
-
-		try {
-			WebClientResponse changeUserStatusResponse = myWebClient.post(Configs.urls.get("deleteZone").getUrl(), userZone).block();
-			log.info(changeUserStatusResponse.getStatusCode());
-			log.info(changeUserStatusResponse.getBody());
-			return changeUserStatusResponse.getBody();
-			
-		} catch (WebClientResponseException e) {
-			log.info(e.getStatusCode());
-			log.info(e.getMessage());
-			log.info(e.getResponseBodyAsString());
-		}
-		return null;
-
-	}
+//	@PostMapping("/deleteZone")
+//	@ResponseBody
+//	public String deleteZone(@RequestBody UserZone userZone, HttpServletRequest httpServletRequest)
+//			throws RestClientException, URISyntaxException, JsonProcessingException {
+//
+//	//	UrlMaster urlDetails = Configs.urls.get("addOneDay");
+//
+//		try {
+//			WebClientResponse changeUserStatusResponse = myWebClient.post(Configs.urls.get("deleteZone").getUrl(), userZone).block();
+//			log.info(changeUserStatusResponse.getStatusCode());
+//			log.info(changeUserStatusResponse.getBody());
+//			return changeUserStatusResponse.getBody();
+//			
+//		} catch (WebClientResponseException e) {
+//			log.info(e.getStatusCode());
+//			log.info(e.getMessage());
+//			log.info(e.getResponseBodyAsString());
+//		}
+//		return null;
+//
+//	}
 	
 	@PostMapping("/save-project")
 	@ResponseBody
@@ -288,28 +337,6 @@ public class UserConrtoller {
 		return "profileform";
 	}
 	
-	public List<ProjectDetailsResponse> getAllProjects(HttpServletRequest httpServletRequest, LoginRequest loginRequest)
-			throws RestClientException, URISyntaxException, JsonProcessingException {
-
-		try {
-			WebClientResponse response = myWebClient.post(Configs.urls.get("getAllProjectType").getUrl(), loginRequest)
-					.block();
-			log.info(response.getStatusCode());
-			log.info(response.getBody());
-			ServiceResponseWrapperModel<List<ProjectDetailsResponse>> getAllProjectDetailsModel = objectMapper.readValue(
-					response.getBody().toString(),
-					new TypeReference<ServiceResponseWrapperModel<List<ProjectDetailsResponse>>>() {
-					});
-			return getAllProjectDetailsModel.getData();
-
-		} catch (WebClientResponseException e) {
-			log.info(e.getStatusCode());
-			log.info(e.getMessage());
-			log.info(e.getResponseBodyAsString());
-		}
-		return null;
-	}
-
 
 	private void getCommonList(int id, Model model) throws JsonMappingException, JsonProcessingException {
 
@@ -440,7 +467,9 @@ public class UserConrtoller {
 
 	}
 
-	@GetMapping("/clientList")
+	//@GetMapping("/clientList")
+	//@PostMapping("/clientList")
+	@RequestMapping(value = "/clientList", method = {RequestMethod.GET, RequestMethod.POST})
 	public String clientList(@ModelAttribute ClientDetailsResponse clientDetailsResponse, Model model,
 			HttpServletRequest httpServletRequest)
 			throws RestClientException, URISyntaxException, JsonMappingException, JsonProcessingException {
@@ -466,40 +495,6 @@ public class UserConrtoller {
 
 	}
 	
-//	@GetMapping("/userList")
-//	public String ShowUser(@ModelAttribute LoginRequest loginRequest, Model model, LeadStatusResponse leadStatusResponse,
-//			HttpServletRequest httpServletRequest)
-//			throws RestClientException, URISyntaxException, JsonProcessingException {
-//
-//		log.info("Inside Create ShowUser Method :::::::::::::");
-//		model.addAttribute("users", getAllUser(httpServletRequest));
-//		return "user-list";
-//	}
-//	
-//	public List<UserListResponse> getAllUser(HttpServletRequest httpServletRequest)
-//			throws RestClientException, URISyntaxException, JsonProcessingException {
-//
-//		log.info("Inside Get ALL getAllUser  Method :::::::::::::");
-//
-//		try {
-//			WebClientResponse response = myWebClient
-//					.post(Configs.urls.get("getAllUserDetails").getUrl(), "").block();
-//			log.info(response.getStatusCode());
-//			log.info(response.getBody());
-//			ServiceResponseWrapperModel<List<UserListResponse>> getAllClientDetailsModel = objectMapper.readValue(
-//					response.getBody().toString(),
-//					new TypeReference<ServiceResponseWrapperModel<List<UserListResponse>>>() {
-//					});
-//			return getAllClientDetailsModel.getData();
-//
-//		} catch (WebClientResponseException e) {
-//			log.info(e.getStatusCode());
-//			log.info(e.getMessage());
-//			log.info(e.getResponseBodyAsString());
-//		}
-//		return null;
-//	}
-
 	@GetMapping("/userList")
 	public String userList(Model model)
 			throws RestClientException, URISyntaxException, JsonMappingException, JsonProcessingException {
@@ -603,4 +598,31 @@ public class UserConrtoller {
 	    return null;
 	}
 
+	
+	@PostMapping("/changeZoneStatus")
+	@ResponseBody
+	public String changeZoneStatus(@RequestBody UserZone userZone  , Model model)
+			throws JsonMappingException, JsonProcessingException {
+		log.info(userZone);
+
+		UrlMaster urlDetails = Configs.urls.get("changeZoneStatus");
+
+		try {
+			UserPrincipal u = (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+			//userDetails.setUpdatedBy(u.getId().toString());
+			WebClientResponse changeUserStatusResponse = myWebClient.post(urlDetails.getUrl(), userZone).block();
+			log.info(changeUserStatusResponse.getStatusCode());
+			log.info(changeUserStatusResponse.getBody());
+
+			return changeUserStatusResponse.getBody();
+
+		} catch (WebClientResponseException e) {
+			log.info(e.getStatusCode());
+			log.info(e.getMessage());
+			log.info(e.getResponseBodyAsString());
+		}
+
+		return "redirect:/userList";
+
+	}
 }

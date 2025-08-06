@@ -89,6 +89,7 @@
 																</span>
 														 <div class="form-check form-switch ms-2">
 						      <input class="form-check-input user-status-toggle" data-user-id="${user.id}" type="checkbox" role="switch"  ${user.status eq 1? 'checked':''}  > 
+						      <span class="status-text ms-2">${user.status eq 1 ? 'Active' : 'Inactive'}</span>
 						   </div></div>
 						   </td>
 													</tr>
@@ -147,14 +148,22 @@
 	 $('.user-status-toggle').change(function() {
 		 console.log($(this).attr('data-user-id'));
 		 
-		 var status=$(this).is(':checked')?1:0;
+		/*  var status=$(this).is(':checked')?1:0;
 	        if ($(this).is(':checked')) {
 	            // Checkbox is checked, perform action here
 	            console.log($(this).val() + ' is checked');
 	        } else {
 	            // Checkbox is unchecked, perform action here if needed
 	            console.log($(this).val() + ' is unchecked');
-	        }
+	        } */
+	        
+	        var userId = $(this).attr('data-user-id');
+	        var status = $(this).is(':checked') ? 1 : 0;
+	        
+	        // Update the status text
+	        var statusText = status === 1 ? 'Active' : 'Inactive';
+	        $(this).siblings('.status-text').text(statusText);
+	        
 	        var loginFormObject = {};
 	        
 	        

@@ -109,8 +109,10 @@
 												<div class="form-group">
 													<label class="form-label" for="name">Project Type Name </label> <input
 														type="text" class="form-control" id="projecttype"
-														name="projecttype" placeholder="Project Name" />
+														name="projecttype" placeholder="Project Name" 
+														  />
 													<div id="projecttypeError" class="text-danger mt-2"></div>
+													<div id="suggestion"></div>
 												</div>
 											</div>
 
@@ -193,7 +195,7 @@
 		</script>
 		
 		<script>
-		function validateprojectDetailsForm() {
+		/* function validateprojectDetailsForm() {
 			var projecttype = $("#projecttype").val();
 			var isValid = true;
 
@@ -203,13 +205,70 @@
 				isValid = false;
 			} 
 			return isValid;
-		}
+		} */
 		
 		function showNotificationModal(message) {
 		    $('#notificationMessage').text(message);
 		    $('#notificationModal').modal('show');
 		}
 	</script>
+	
+	<script type="text/javascript">
+
+function validateZoneDetailsForm(event) { 
+    var zoneName = $("#projecttype").val().trim();
+    var maxLength = 30;
+    var isValid = true;
+
+    $("#projecttypeError").text(""); // Clear previous errors
+
+    // Check if Zone Name is empty
+    if (zoneName === "") {
+        $("#projecttypeError").text("Please Enter project type.").css("color", "red");
+        isValid = false;
+    }
+
+    // If validation fails, prevent form submission
+    if (!isValid) {
+        event.preventDefault();
+    }
+
+    return isValid;
+}
+
+// Real-time validation on input
+$("#projecttype").on("input", function () {
+var name = $(this).val();
+var maxLength = 30;
+
+// Allow only alphabets, parentheses, and spaces
+var cleanedName = name.replace(/[^a-zA-Z()\s]/g, '');
+
+// Auto-correct invalid input
+if (name !== cleanedName) {
+$(this).val(cleanedName);
+$("#suggestion").text("Only alphabets are allowed.").css("color", "red");
+
+// Clear error after 3 seconds
+setTimeout(function () {
+    $("#suggestion").text("");
+}, 3000);
+} 
+// Limit max length
+else if (cleanedName.length > maxLength) {
+$(this).val(cleanedName.substring(0, maxLength));
+$("#suggestion").text("Max " + maxLength + " characters allowed.").css("color", "red");
+
+// Clear error after 3 seconds
+setTimeout(function () {
+    $("#suggestion").text("");
+}, 3000);
+} 
+else {
+$("#suggestion").text(""); // ✅ Clear error when input is valid
+}
+});
+</script>
 	
 
 </body>

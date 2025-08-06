@@ -113,22 +113,7 @@
 
 													</div>
 												</div>
-												<div class="col-lg-6 col-md-6 col-sm-6">
-													<div class="form-group">
-														<label class="form-label" for="Zone">Zone
-															</label> <select class="form-control form-select select2"
-															id="zone"
-															name="zone">
-															<option disabled selected>Select</option>
-															<c:forEach items="${zoneList}" var="d">
-																<option value='${d.id}' ${userDetails.zone eq d.id? 'selected':'' }>${d.zoneName}</option>
-
-															</c:forEach>
-														</select>
-
-													</div>
-												</div>
-												<div class="col-lg-6 col-md-6 col-sm-6">
+													<div class="col-lg-6 col-md-6 col-sm-6">
 													<div class="form-group">
 														<label class="form-label" for="Role">Role
 															</label> <select class="form-control form-select select2"
@@ -143,7 +128,28 @@
 
 													</div>
 												</div>
-													<div class="col-lg-6 col-md-6 col-sm-6">
+												<div class="col-lg-6 col-md-6 col-sm-6">
+												<div id="zonefield"
+													style="display: none;">
+													<div class="form-group">
+														<label class="form-label" for="Zone">Zone
+															</label> <select class="form-control form-select select2"
+															id="zone"
+															name="zone">
+															<option disabled selected>Select</option>
+															<c:forEach items="${zoneList}" var="d">
+																<option value='${d.id}' ${userDetails.zone eq d.id? 'selected':'' }>${d.zoneName}</option>
+
+															</c:forEach>
+														</select>
+
+													</div>
+													</div>
+												</div>
+											
+													<%-- <div class="col-lg-6 col-md-6 col-sm-6">
+													<div id="managerfield"
+													style="display: none;">
 													<div class="form-group">
 														<label class="form-label" for="Role">Manager
 															</label> <select class="form-control form-select select2"
@@ -155,9 +161,27 @@
 
 															</c:forEach>
 														</select>
-
 													</div>
-												</div>
+													</div>
+												</div> --%>
+												
+												<div class="col-lg-6 col-md-6 col-sm-6">
+    <div id="managerfield" style="display: none;">
+        <div class="form-group">
+            <label class="form-label" for="Role">Manager</label>
+            <select class="form-control form-select select2" id="managerId" name="managerId">
+                <option disabled selected>Select Manager</option>
+                <!-- Initially populate managers using server-side data -->
+                <c:forEach items="${managerList}" var="d">
+                    <option value="${d.id}" ${userDetails.managerId eq d.id ? 'selected' : ''}>
+                        ${d.managerName}
+                    </option>
+                </c:forEach>
+            </select>
+        </div>
+    </div>
+</div>
+												
 											</div>
 											<button type="submit" class="btn btn-primary">Submit</button>
 
@@ -294,6 +318,84 @@
 	        } */
 
 	</script>
+	
+		<script type="text/javascript">
+    $(document).ready(function () {
+        // On change of status dropdown
+        $('#role').on('change', function () {
+            var selectedStatus = $(this).val();
+
+            // Check if the selected status is "Proposal Submitted" (ID = 3)
+            if (selectedStatus == 'CH') {  // Replace '3' with the actual ID of "Proposal Submitted"
+                $('#zonefield').hide();
+                $('#managerfield').hide(); // Show the file upload section
+            } else {
+                $('#zonefield').show();
+                $('#managerfield').show(); // Hide the file upload section
+            }
+        });
+
+        // Trigger the change event on page load in case the status is pre-selected
+        $('#role').trigger('change');
+    });
+    
+    $('#zone').on('change', function () {
+
+		   var selectedRole = $('#role').val(); // Get selected role
+		    console.log("Selected Zone:", selectedZone);
+		    
+		    var selectedZone = $(this).val();
+		    console.log("Selected Zone:", selectedZone);
+
+		    if (selectedZone) {
+                 $.ajax({
+		            url: 'getManagerByZone',
+		            type: 'POST',
+		            contentType: 'application/json',
+		            data: JSON.stringify({ zone: selectedZone }),
+		            success: function (response) {
+		                console.log("Response Data:", response);
+		                $('#managerId').empty().append('<option disabled selected>Select Manager</option>');
+		                
+		                // Filter managers based on the selected role
+		                var filteredManagers = response;
+		                if (selectedRole === 'ZH') {
+		                    // Show only managers with role 'CH' when 'ZH' is selected
+		                    filteredManagers = response.filter(function(manager) {
+		                        return manager.role === 'CH';
+		                    });
+		                } else if (selectedRole === 'BDE') {
+		                    // Show only managers with role 'ZH' when 'BDE' is selected
+		                    filteredManagers = response.filter(function(manager) {
+		                        return manager.role === 'ZH';
+		                    });
+		                }
+
+		                // Populate the manager dropdown
+		                $.each(filteredManagers, function (index, value) {
+		                    $('#managerId').append(
+		                        $('<option>', {
+		                            value: value.id,
+		                            text: value.firstName + ' ' + value.lastName,
+		                        })
+		                    );
+		                });
+
+		                // Show a message if no managers are available
+		                if (filteredManagers.length === 0) {
+		                    $('#managerId').append('<option disabled selected>No managers available</option>');
+		                }
+		            },
+		            
+		            error: function (xhr, status, error) {
+		                console.error("Error in AJAX Request:", status, error);
+		            }
+		        });
+		    } else {
+		        $('#managerId').empty().append('<option disabled selected>No managers available</option>');
+		    }
+		});
+</script>
 </body>
 
 </html>

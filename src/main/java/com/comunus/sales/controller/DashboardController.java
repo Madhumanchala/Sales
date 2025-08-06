@@ -333,6 +333,9 @@ public class DashboardController {
 	}
 	
 	
+	
+	
+	//@PostMapping("/dashboard")
 	@GetMapping("/dashboard")
 	public String getBudget(@ModelAttribute LeadDetailsRequest leadDetailsRequest, Model model) {
 		try {

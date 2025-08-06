@@ -33,16 +33,6 @@
 				<!-- Register -->
 				<div class="card">
 					<div class="card-body">
-					
-							<!--  <div class="right-nav float-end">
-							    <ul>
-							        <li>
-							            <a class="btn btn-secondary add-new btn-primary" href="leadList">
-							                <i class="bx back me-1"></i> Back
-							            </a>
-							        </li>
-							    </ul>
-							</div>  -->
 
 						<!-- Logo -->
 						<div class="mb-3">
@@ -126,12 +116,12 @@
 				</div>
 				<div class="modal-footer justify-content-center">
 					<button class="btn btn-primary"
-						onClick="window.location.href='/sales/leadList';">OK</button>
+						href="#" onclick="submitLeadListForm()">OK</button>
 				</div>
 			</div>
 		</div>
 	</div>
-
+<!-- onClick="window.location.href='/sales/leadList';" -->
 	<!-- Core JS
 	<script src="js/jquery.js"></script>
 	<script src="js/popper.js"></script>
@@ -144,10 +134,23 @@
  -->
 
 	<script type="text/javascript">
+	
+	
+	
 	var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
 	var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
 	  return new bootstrap.Popover(popoverTriggerEl)
 	})
+	
+	function submitLeadListForm() {
+	    // Create a form dynamically to submit the POST request
+	    var form = document.createElement('form');
+	    form.method = 'POST';
+	    form.action = 'leadList';  // The URL where the POST request should go
+
+	    document.body.appendChild(form); // Add the form to the document body
+	    form.submit();  // Submit the form to trigger the POST request
+	}
 	
 	
 	 function showNotificationModal(message) {
@@ -207,17 +210,17 @@
          
             //var UserCaptchaCode = document.getElementById('UserCaptchaCode').value;
             if (document.getElementById('currentPassword').value == "") {
-                document.getElementById("currentPassword-span").innerHTML = "Please Enter currentPassword";
+                document.getElementById("currentPassword-span").innerHTML = "Please Enter current Password";
                 document.getElementById("currentPassword-span").style.color = "Red";
                 return false;
             }
             if (document.getElementById('newPassword').value == "") {
-                document.getElementById("newPassword-span").innerHTML = "Please Enter newPassword";
+                document.getElementById("newPassword-span").innerHTML = "Please Enter new Password";
                 document.getElementById("newPassword-span").style.color = "Red";
                 return false;
             }
             if (document.getElementById('confirmPassword').value == "") {
-                document.getElementById("confirmPassword-span").innerHTML = "Please Enter confirmPassword";
+                document.getElementById("confirmPassword-span").innerHTML = "Please Enter confirm Password";
                 document.getElementById("confirmPassword-span").style.color = "Red";
                 return false;
             }

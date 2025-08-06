@@ -53,7 +53,7 @@
 										<div class="right-nav ">
 											<ul>
 												<li><a class="btn btn-secondary add-new btn-primary"
-													href="clientList"><i class="bx bx-arrow-back me-1"></i>
+													href="#" onclick="submitClientListForm()" ><i class="bx bx-arrow-back me-1"></i>
 														Back </a></li>
 											</ul>
 										</div>
@@ -76,6 +76,8 @@
 															value="${clientDetails.clientName}" class="form-control"
 															id="clientName" name="clientName"
 															placeholder="Enter Client Name" />
+															<span id="clientName-span"></span>
+															<div id="suggestion"></div>
 													</div>
 												</div>
 												<div class="col-lg-6 col-md-6 col-sm-6">
@@ -85,6 +87,8 @@
 															value="${clientDetails.clientNation}"class="form-control"
 															id="clientNation" name="clientNation"
 															placeholder="Enter Client Nation" />
+															<span id="clientNation-span"></span>
+															<div id="suggestion1"></div>
 													</div>
 												</div>
 												<div class="col-lg-6 col-md-6 col-sm-6">
@@ -94,6 +98,8 @@
 															value="${clientDetails.clientLocation}"class="form-control"
 															id="clientLocation" name="clientLocation"
 															placeholder="Enter Client Location" />
+															<span id="clientLocation-span"></span>
+															<div id="suggestion2"></div>
 													</div>
 												</div>
 												<div class="col-lg-6 col-md-6 col-sm-6">
@@ -103,6 +109,8 @@
 															value="${clientDetails.clientAddress}"
 															class="form-control" id="clientAddress"
 															name="clientAddress" placeholder="Enter Client Address" />
+															<span id="clientAddress-span"></span>
+															<div id="suggestion4"></div>
 													</div>
 												</div>
 												<div class="modal-footer">
@@ -188,23 +196,6 @@
 					<div class="modal-body">
 						<div class="row">
 
-							<%-- <div class="col-lg-12 col-md-12 col-sm-12">
-								<div class="form-group">
-									<label class="form-label" for="Client">Client</label> <select
-										class="form-control form-select select2 clientDropDown"
-										name="clientid" id="clientManagerClient">
-										<option disabled selected>Select</option>
-										
-										<c:forEach items="${ clientList}" var="c">
-											<option value='${c.id}'>${c.clientName }</option>
-										</c:forEach>
-									</select>
-									 <input
-										type="text" class="form-control" id="clientManagerClient"
-										value="${clientDetails.id}"
-										name="clientid"  />
-								</div>
-							</div> --%>
 							
 							<div class="col-lg-12 col-md-12 col-sm-12">
 								<div class="form-group">
@@ -214,6 +205,7 @@
 										type="text" class="form-control" id="managername"
 										name="clientid" 
 											value="${clientDetails.clientName}"placeholder="Enter Name"  disabled="disabled"/>
+											<div id="suggestion"></div>
 								</div>
 							</div>
 							<div class="col-lg-12 col-md-12 col-sm-12">
@@ -232,8 +224,9 @@
 							<div class="col-lg-12 col-md-12 col-sm-12">
 								<div class="form-group">
 									<label class="form-label" for="name">Manager Name </label> <input
-										type="text" class="form-control" id="managername"
+										type="text" class="form-control" id="managernames"
 										name="managername" placeholder="Enter Name" />
+										<div id="suggestion101"></div>
 								</div>
 							</div>
 
@@ -242,6 +235,7 @@
 									<label class="form-label" for="mobile">Mobile No</label> <input
 										type="text" class="form-control" id="mobileno" name="mobileno" maxlength="10"
 										placeholder="Enter Mobile" />
+										<div id="suggestion102"></div>
 								</div>
 							</div>
 							<div class="col-lg-12 col-md-12 col-sm-12">
@@ -249,6 +243,7 @@
 									<label class="form-label" for="emailId">Email id </label> <input
 										type="text" class="form-control" id="emailId" name="emailId"
 										placeholder="Enter Email id" />
+										<div id="suggestion103"></div>
 								</div>
 							</div>
 							<div class="col-lg-12 col-md-12 col-sm-12">
@@ -256,6 +251,7 @@
 									<label class="form-label" for="designation">Designation
 									</label> <input type="text" class="form-control" id="designation"
 										name="designation" placeholder="Enter Designation" />
+										<div id="suggestion104"></div>
 								</div>
 							</div>
 							
@@ -291,6 +287,9 @@
                                 <label class="form-label" for="editManagerName">Manager Name</label>
                                 <input type="text" class="form-control" id="editManagerName" name="managername"
                                        placeholder="Enter Name"/>
+                                       <span id="editmanagerName-span"
+										class="error-message"></span>
+									<div id="suggestion15"></div>
                             </div>
                         </div>
                          <div class="col-lg-12 col-md-12 col-sm-12">
@@ -302,6 +301,7 @@
                                         <option value='${d.id}'>${d.departmentName}</option>
                                     </c:forEach>
                                 </select>
+                                <span id="editDepartmentId-span" class="error-message"></span>
                             </div>
                         </div>
                         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -309,6 +309,7 @@
                                 <label class="form-label" for="editMobileNo">Mobile No</label>
                                 <input type="text" class="form-control" id="editMobileNo" name="mobileno" maxlength="10"
                                        placeholder="Enter Mobile"/>
+                                       <span id="editMobileNo-span" class="error-message"></span>
                             </div>
                         </div>
                         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -316,6 +317,9 @@
                                 <label class="form-label" for="editEmailId">Email id</label>
                                 <input type="text" class="form-control" id="editEmailId" name="emailId"
                                        placeholder="Enter Email id"/>
+                                       <span
+										id="editEmailId-span" class="error-message"></span>
+										<div id="suggestion66"></div>
                             </div>
                         </div>
                         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -323,6 +327,10 @@
                                 <label class="form-label" for="editDesignation">Designation</label>
                                 <input type="text" class="form-control" id="editDesignation" name="designation"
                                        placeholder="Enter Designation"/>
+                                       
+<span
+										id="editDesignation-span" class="error-message"></span>
+									<div id="suggestion88"></div>
                             </div>
                         </div>
                        
@@ -371,92 +379,18 @@
 	<script src="js/main.js"></script>
 
 	<script type="text/javascript">
-		function validateClientDetailsForm() {
-			var clientName = $("#clientName").val();
-			var clientNation = $("#clientNation").val();
-			var clientLocation = $("#clientLocation").val();
-			var clientAddress = $("#clientAddress").val();
-		/* 	var managername = $("#managername").val();
-			var mobileno = $("#mobileno").val();
-			var emailId = $("#emailId").val();
-			var designation = $("#designation").val();
-			var departmentid = $("#departmentid").val(); */
+	
+	function submitClientListForm() {
+	    // Create a form dynamically to submit the POST request
+	    var form = document.createElement('form');
+	    form.method = 'POST';
+	    form.action = 'clientList';  // The URL where the POST request should go
 
-			if (clientName == null || clientName == "") {
-				alert("Inavlid Client Name");
-				return false;
-			} else if (clientName.length > 50) {
-				alert("Max length for Client Name is 50");
-				return false;
-			} else if (clientNation == null || clientNation == "") {
-				alert("Invalid client Nation")
-				return false;
-			} else if (clientNation.length > 50) {
-				alert("Max length for client Nation is 50");
-				return false;
-			} else if (clientLocation == null || clientLocation == "") {
-				alert("Invalid Client Location")
-				return false;
-			} else if (clientLocation.length > 50) {
-				alert("Max length for Client Location is 50");
-				return false;
-			} else if (clientAddress == null || clientAddress == "") {
-				alert("Invalid client Address")
-				return false;
-			} else if (clientAddress.length > 50) {
-				alert("Max length for client Address is 50");
-				return false;
-			}/*  else if (managername == null || managername == "") {
-				alert("Invalid Manager Name")
-				return false;
-			} else if (managername.length > 50) {
-				alert("Max length for Manager Name is 50");
-				return false;
-			} else if (mobileno == null || mobileno == "") {
-				alert("Invalid Mobile No")
-				return false;
-			} else if (mobileno.length > 10) {
-				alert("Max length for MobileNo is 10");
-				return false;
-			} else if (emailId == null || emailId == "") {
-				alert("Invalid EmailId")
-				return false;
-			} else if (emailId.length > 50) {
-				alert("Max length for EmailId is 50");
-				return false;
-
-			} else if (designation == null || designation == "") {
-				alert("Invalid Designation")
-				return false;
-			} else if (designation.length > 50) {
-				alert("Max length for Designation is 50");
-				return false;
-			} else if (departmentid == null || departmentid == "") {
-				alert("Invalid Department")
-				return false;
-			} */
-			return true;
-		}
-		
-		$("#mobileno").on("input", function() {
-			var budget = $(this).val();
-			if (!/^\d*$/.test(budget)) {
-				$(this).val(budget.replace(/[^\d]/g, '')); // Remove non-numeric characters
-			}
-		});
-		
-		 function isSpclCharEmail(obj) {
-	            var x = obj.value;
-	            var atpos = x.indexOf("@");
-	            var dotpos = x.lastIndexOf(".");
-	            if (atpos < 1 || dotpos < atpos + 2 || dotpos + 2 >= x.length) {
-	                document.getElementById("client1").innerHTML = "Please Enter valid email ID";
-	                document.getElementById("client1").style.color = "Red";
-	                obj.focus();
-	                return false;
-	            }
-	        }
-		 
+	    document.body.appendChild(form); // Add the form to the document body
+	    form.submit();  // Submit the form to trigger the POST request
+	}
+	
+	
 		 $(document).ready(function () {
 				$('#clientList').dataTable();
 			});
@@ -493,17 +427,20 @@
 					data : JSON.stringify(loginFormObjectt),
 					success : function(result) {
 						// when call is sucessfull
-						alert("Client Manager Saved!")
-						$("#closeAddClientManagermodal").click();
-						$("#client").select2().val($("#clientManagerClient").val())
+						
+						 $('#addClientManagermodal').modal('hide');
+
+			            showNotificationModal('Client Manager Details Saved Successfully ');
+
+			            
+				//		alert("Client Manager Saved!") 	
+					//	$("#closeAddClientManagermodal").click();
+						/* $("#client").select2().val($("#clientManagerClient").val())
 								.trigger("change");
 						$("form#clientManagerDetailsForm").trigger("reset");
-						$("#clientManagerDetailsForm select").trigger("change");
-		 	            location.reload(); 
-
-
-						// 					  $("#clientManager").append($("<option />").val(result.id).text(result.managername));
-						//    	 		       $dropdown.append($("<option />").val(val.id).text(val.managername));
+						$("#clientManagerDetailsForm select").trigger("change"); */
+		 	           // location.reload(); 
+						
 					},
 					error : function(err) {
 						// check the err for error details
@@ -512,7 +449,7 @@
 			}
 		 
 			
-			function validateClientManagerDetailsForm() {
+			/*  function validateClientManagerDetailsForm() {
 				//var clientManagerClient = $("#clientManagerClient").val();
 				var managername = $("#managername").val();
 				var mobileno = $("#mobileno").val();
@@ -520,14 +457,7 @@
 				var designation = $("#designation").val();
 				var departmentid = $("#departmentid").val();
 
-				/* if (clientManagerClient == null || clientManagerClient == "") {
-					alert("Inavlid Client");
-					return false;
-				} else  */
-				/* if (clientName.length > 50) {
-					alert("Max length for Client Name is 50");
-					return false;
-				}  else */
+			
 				if (managername == null || managername == "") {
 					alert("Invalid Manager Name")
 					return false;
@@ -558,7 +488,319 @@
 					return false;
 				}
 				return true;
+			} */
+			
+			
+			  function validateClientManagerDetailsForm() {
+		        clearErrors(); // Ensure previous error messages are cleared
+
+		        var managername = $("#managernames").val();
+		        var mobileno = $("#mobileno").val();
+		        var emailId = $("#emailId").val();
+		        var designation = $("#designation").val();
+		        var departmentid = $("#departmentid").val();
+
+		        var isValid = true;
+
+		        if (managername === "") {
+		            showError("#managernames", "Please Enter Manager Name.");
+		            isValid = false;
+		        }
+
+		        if (mobileno === "" || mobileno.length !== 10) {
+		            showError("#mobileno", "Please Enter valid Mobile No.");
+		            isValid = false;
+		        }
+
+		        if (emailId === "" || emailId.length > 50) {
+		            showError("#emailId", "Please Enter valid Email ID.");
+		            isValid = false;
+		        }
+
+		        if (designation === "") {
+		            showError("#designation", "Please Enter Designation.");
+		            isValid = false;
+		        }
+
+		        if (!departmentid) {
+		            showError("#departmentid", "Please select a Department.");
+		            isValid = false;
+		        }
+
+		        // Prevent form submission if validation fails
+		        if (!isValid) {
+		            event.preventDefault();
+		        }
+
+		        return isValid;
+		    }
+
+		    function showError(inputId, message) {
+		        // Check if there's already an error for the field, then add the error message
+		        if ($(inputId).next(".text-danger").length === 0) {
+		            $(inputId).after('<div class="text-danger">' + message + '</div>');
+		        }
+		    }
+
+		    function clearErrors() {
+		        // Clear any previously added error messages
+		        $(".text-danger").remove();
+		    }
+
+		    // Event listeners to remove error message when user starts typing
+		    $("#managernames").on('input', function() {
+		        clearFieldError("#managernames");
+		    });
+
+		    $("#mobileno").on('input', function() {
+		        clearFieldError("#mobileno");
+		    });
+
+		    $("#emailId").on('input', function() {
+		        clearFieldError("#emailId");
+		    });
+
+		    $("#designation").on('input', function() {
+		        clearFieldError("#designation");
+		    });
+
+		    $("#departmentid").on('change', function() {
+		        clearFieldError("#departmentid");
+		    });
+
+		    // Helper function to clear error message for a specific field
+		    function clearFieldError(inputId) {
+		        $(inputId).next(".text-danger").remove();
+		    }
+		    
+		    
+		    
+		    $("#managernames").on("input", function () {
+		        var name = $(this).val();
+		        var maxLength = 30;
+
+		        // Allow only alphabets and single spaces
+		        var cleanedName = name.replace(/[^a-zA-Z\s]/g, '') // Remove numbers & special characters
+		                              .replace(/\s+/g, ' ')       // Replace multiple spaces with a single space
+		                              .trim();                    // Remove leading & trailing spaces
+
+		        if (name !== cleanedName) {
+		            $(this).val(cleanedName);
+		            $("#suggestion101").text("Only alphabets allowed.").css("color", "red");
+		            clearSuggestion("suggestion101");
+		        } else if (cleanedName.length > maxLength) {
+		            $(this).val(cleanedName.substring(0, maxLength));
+		            $("#suggestion101").text("Max 30 characters allowed.").css("color", "red");
+		            clearSuggestion("suggestion101");
+		        } else {
+		            $("#suggestion101").text("");
+		        }
+		    });
+		    
+		    
+		    $("#mobileno").on(
+					"input",
+					function() {
+						var mobileNo = $(this).val();
+
+						if (!/^\d*$/.test(mobileNo)) {
+							$(this).val(mobileNo.replace(/[^\d]/g, ''));
+						}
+
+						if (mobileNo.length > 0 && !/^[6789]/.test(mobileNo)) {
+							$("#suggestion102").text(
+									"Mobile number must start with 6, 7, 8, or 9")
+									.css("color", "red");
+
+							setTimeout(function() {
+								$("#suggestion102").text("");
+							}, 3000);
+						} else {
+							$("#suggestion102").text("");
+						}
+					});
+		    
+		    
+		    $("#emailId")
+			.on(
+					"input",
+					function() {
+						var email = $(this).val().trim();
+						var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+						var minLength = 6;
+						var maxLength = 255;
+
+						var suggestion = $("#suggestion103");
+						var emailField = $(this);
+						var errorIcon = $("#emailId-spans");
+
+						// Reset styles before validation
+						emailField.css("border-color", "").removeClass(
+								"invalid-email");
+						errorIcon.hide();
+						suggestion.text("");
+
+						// Check length constraints first
+						if (email.length < minLength) {
+							emailField.addClass("invalid-email").css(
+									"border-color", "red");
+							errorIcon.show();
+							suggestion.text("").css("color", "red");
+							return;
+						} else if (email.length > maxLength) {
+							emailField.addClass("invalid-email").css(
+									"border-color", "red");
+							errorIcon.show();
+							suggestion.text(
+									"Email cannot exceed 255 characters.")
+									.css("color", "red");
+							emailField.val(email.substring(0, maxLength));
+							return;
+						}
+
+						// Check email format
+						if (!emailPattern.test(email)) {
+							emailField.addClass("invalid-email").css(
+									"border-color", "red");
+							errorIcon.show();
+							suggestion
+									.text(
+											"Please enter a valid email in the format: name@domain.com")
+									.css("color", "red");
+							return;
+						}
+
+						// If valid, reset error messages
+						emailField.removeClass("invalid-email").css(
+								"border-color", "");
+						errorIcon.hide();
+						suggestion.text("");
+					});
+		    
+		    
+		    
+		    $("#designation").on("input", function () {
+		        var name = $(this).val();
+		        var maxLength = 30;
+
+		        // Allow only alphabets and single spaces
+		        var cleanedName = name.replace(/[^a-zA-Z\s]/g, '') // Remove numbers & special characters
+		                              .replace(/\s+/g, ' ')       // Replace multiple spaces with a single space
+		                              .trim();                    // Remove leading & trailing spaces
+
+		        if (name !== cleanedName) {
+		            $(this).val(cleanedName);
+		            $("#suggestion104").text("Only alphabets allowed.").css("color", "red");
+		            clearSuggestion("suggestion104");
+		        } else if (cleanedName.length > maxLength) {
+		            $(this).val(cleanedName.substring(0, maxLength));
+		            $("#suggestion104").text("Max 30 characters allowed.").css("color", "red");
+		            clearSuggestion("suggestion104");
+		        } else {
+		            $("#suggestion104").text("");
+		        }
+		    });
+		    
+		    $("#manager")
+				.on(
+						"input",
+						function() {
+							var name = $(this).val();
+							var namePattern = /^[a-zA-Z\s]*$/;
+							var maxLength = 30;
+
+							var cleanedName = name.replace(/[^a-zA-Z\s]/g, '');
+
+							if (name !== cleanedName) {
+								$(this).val(cleanedName);
+								$("#suggestion10")
+										.text(
+												"Only alphabets (A-Z, a-z) and spaces are allowed.")
+										.css("color", "red");
+							} else if (cleanedName.length > maxLength) {
+								$(this)
+										.val(
+												cleanedName.substring(0,
+														maxLength));
+								$("#suggestion10").text(
+										"Max 30 characters allowed.").css(
+										"color", "red");
+							} else {
+								$("#suggestion10").text("");
+							}
+
+							setTimeout(function() {
+								$("#suggestion10").text("");
+							}, 5000);
+						});
+
+		function validateEmail(email) {
+
+			email = email.trim();
+
+			var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+			if (!emailPattern.test(email)) {
+
+				document.getElementById("span-email").innerHTML = "Please enter a valid email ID in the format: name@domain.com.";
+				document.getElementById("span-email").style.color = "red";
+
+				setTimeout(function() {
+					document.getElementById("span-email").innerHTML = "";
+				}, 3000);
+
+				return false;
 			}
+
+			document.getElementById("span-email").innerHTML = "";
+			return true;
+		}
+
+		function validateForm() {
+
+			var emailInput = document.getElementById('emailId').value;
+
+			if (!validateEmail(emailInput)) {
+
+				document.getElementById('emailId').focus();
+				return false;
+			}
+
+			return true;
+		}
+
+		$("#designation")
+				.on(
+						"input",
+						function() {
+							var name = $(this).val();
+							var namePattern = /^[a-zA-Z\s]*$/;
+							var maxLength = 45;
+
+							var cleanedName = name.replace(/[^a-zA-Z\s]/g, '');
+
+							if (name !== cleanedName) {
+								$(this).val(cleanedName);
+								$("#suggestion13")
+										.text(
+												"Only alphabets (A-Z, a-z) and spaces are allowed.")
+										.css("color", "red");
+							} else if (cleanedName.length > maxLength) {
+								$(this)
+										.val(
+												cleanedName.substring(0,
+														maxLength));
+								$("#suggestion13").text(
+										"Max 45 characters allowed.").css(
+										"color", "red");
+							} else {
+								$("#suggestion13").text("");
+							}
+
+							setTimeout(function() {
+								$("#suggestion13").text("");
+							}, 5000);
+						});
 			
 			
 			
@@ -648,6 +890,7 @@
 			    $('#notificationMessage').text(message);
 			    $('#notificationModal').modal('show');
 			}
+			
 	</script>
 </body>
 

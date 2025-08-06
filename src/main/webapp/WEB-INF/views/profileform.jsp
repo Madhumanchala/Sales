@@ -48,13 +48,6 @@
 									<div
 										class="card-header d-flex align-items-center justify-content-between mb-0">
 										<h5 class="mb-0">My Profile </h5>
-									<!-- 	<div class="right-nav ">
-											<ul>
-												<li><a class="btn btn-secondary add-new btn-primary"
-													href="clientList"><i class="bx bx-arrow-back me-1"></i>
-														Back </a></li>
-											</ul>
-										</div> -->
 									</div>
 									<div class="card-body mt-4">
 										<form action="saveClient" 

@@ -51,7 +51,7 @@
 										<div class="right-nav ">
 											<ul>
 												<li><a class="btn btn-secondary add-new btn-primary"
-													href="leadList"><i class="bx bx-arrow-back me-1"></i>
+													href="#" onclick="submitLeadListForm()" ><i class="bx bx-arrow-back me-1"></i>
 														Back </a></li>
 											</ul>
 										</div>
@@ -111,7 +111,7 @@
 												<div class="col-lg-6 col-md-6 col-sm-6">
 													<div class="form-group">
 														<label class="form-label" for="status">Status </label> <select
-															class="form-control form-select select2" id="status"
+															class="select2" id="status"
 															name="leadtracker.status">
 
 															<option disabled>Select</option>
@@ -151,7 +151,7 @@
 															name="file" />
 													</div>
 												</div> 
-												<div id="wonfield"
+												<!-- <div id="wonfield"
 													style="display: none;">
 												
 													<div class="form-group">
@@ -161,7 +161,7 @@
 															<span id="budget-span"></span>
 															
 													</div>
-												</div>
+												</div> -->
 												</div>
 												
 																								
@@ -214,32 +214,6 @@
 														</div>
 													</div>
 													
-													<%-- <div class="col-lg-6 col-md-6 col-sm-6">
-														<div class="form-group">
-															<label class="form-label" for="Remark">Remark </label> <input
-																type="text"
-																<c:choose>
-                     <c:when test="${LeadDetails.reminder.reminderStatus == 1}">
-                       value="${LeadDetails.reminder.remark}"
-                     </c:when>
-                     <c:otherwise>
-                        value=""
-                     </c:otherwise>
-                   </c:choose>
-																class="form-control" id="Remark" name="reminder.remark"
-																maxlength="50" placeholder="Enter Remark" />
-														</div>
-													</div> --%>
-													
-													<%-- <div class="col-lg-6 col-md-6 col-sm-6">
-														<div class="form-group">
-															<label class="form-label" for="Remark">Remark </label> <input
-																type="text"
-																    value="${LeadDetails.reminder.remark}"
-																class="form-control" id="Remark" name="reminder.remark"
-																maxlength="50" placeholder="Enter Remark" />
-														</div>
-													</div> --%>
 
 													<div class="col-lg-6 col-md-6 col-sm-6">
 														<div class="form-group">
@@ -279,12 +253,16 @@
 																<td>${lead.leadupdatedts}</td>
 																<td>${lead.status}</td>
 																<td>${lead.leadRemark}</td>
-															<td>${lead.filename}</td>
+																<td>${lead.filename}</td>
 															    <td> 			
-			          											  <a href="data:application/pdf;base64,${lead.image}" 	
+			          											 <%--  <a href="data:application/pdf;base64,${lead.image}" 	
 			          											  value="${lead.filename}" 
-															  		onclick='viewImage()'> ${lead.filename}</a>
-															  	</td> 
+			          											  onclick='viewImage()' > ${lead.filename}</a> --%>
+																	<a href="#" onclick="viewImage('${lead.image}')">${lead.filename}</a>
+
+
+
+																</td> 
 															  	
 															  	
 															</tr>
@@ -323,7 +301,7 @@
 	<script src="js/bootstrap.js"></script>
 	<script src="js/helpers.js"></script>
 	<script src="js/perfect-scrollbar.js"></script>
-	<script src="js/menu.js"></script>
+<!-- 	<script src="js/menu.js"></script> -->
 	<script src="js/select2.js"></script>
 	<script src="js/moment.min.js"></script>
 	<script src="js/bootstrap-datetimepicker.min.js"></script> -->
@@ -331,6 +309,18 @@
 	<script src="js/main.js"></script>
 
 <script type="text/javascript">
+
+
+function submitLeadListForm() {
+    // Create a form dynamically to submit the POST request
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'leadList';  // The URL where the POST request should go
+
+    document.body.appendChild(form); // Add the form to the document body
+    form.submit();  // Submit the form to trigger the POST request
+}
+
     $(document).ready(function () {
         // On change of status dropdown
         $('#status').on('change', function () {
@@ -390,17 +380,42 @@ $('document').ready(function(){
 	
 });
 
-function viewImage() {
+//function viewImage() {
 
-	var dataUrl = event.target.href;
-	var newTab = window.open();
+//	var dataUrl = event.target.href;
+	//var newTab = window.open();
 	/* newTab.document.write('<html><body><img src="' + dataUrl + '"></body></html>'); */
-	newTab.document
-	.write('<object target="_blank" data="' + dataUrl + '" type="application/pdf" width="100%" height="100%"> <img src="' + dataUrl + '"  alt="Example Image" width="100%" height="100%"></object>');
+	//newTab.document
+	//.write('<object target="_blank" data="' + dataUrl + '" type="application/pdf" width="100%" height="100%"> <img src="' + dataUrl + '"  alt="Example Image" width="100%" height="100%"></object>');
 	//	.write('<object data="' + dataUrl + '" type="application/pdf " width="1500 " height="800 "> <img src="' + dataUrl + '" alt="Example Image " width="1500 " height="800 "></object>');
 
+//}
+
+function viewImage(base64Data) {
+    const byteCharacters = atob(base64Data);
+    const byteArrays = [];
+
+    for (let i = 0; i < byteCharacters.length; i += 1024) {
+        const slice = byteCharacters.slice(i, i + 1024);
+        const byteNumbers = new Array(slice.length);
+
+        for (let j = 0; j < slice.length; j++) {
+            byteNumbers[j] = slice.charCodeAt(j);
+        }
+
+        const byteArray = new Uint8Array(byteNumbers);
+        byteArrays.push(byteArray);
+    }
+
+    const blob = new Blob(byteArrays, { type: 'application/pdf' });
+    const blobUrl = URL.createObjectURL(blob);
+    window.open(blobUrl, '_blank');
 }
 
+
+$(document).ready(function() {
+	$('.select2').select2();
+});
 </script>
 
 </body>

@@ -86,7 +86,7 @@
         
         <sec:authorize access="hasRole('CH') ">
          <li  id="targetnavid" class="nav-item " ><a class="nav-link "
-           href="targetList">Target <span class="sr-only"></span> </a></li>
+           href="#" onclick="submitTargetForm()" >Target <span class="sr-only"></span> </a></li>
            
 
 
@@ -98,17 +98,32 @@
    <li  id="dashboardNavid" class="nav-item " ><a class="nav-link "
            href="dashboard">Dashboard <span class="sr-only"></span> </a></li>
            
-          <li  id="leadsNavid" class="nav-item " ><a class="nav-link "
-           href="leadList">Leads <span class="sr-only"></span> </a></li>
+         <!--  <li  id="leadsNavid" class="nav-item " ><a class="nav-link "
+           href="leadList">Leads <span class="sr-only"></span> </a></li> -->
+           
+           <li id="leadsNavid" class="nav-item">
+    <a class="nav-link" href="#" onclick="submitLeadListForm()">Leads <span class="sr-only"></span></a>
+</li>
 
-            <li  id="clientListNavid" class="nav-item " ><a class="nav-link "
-           href="clientList">Client <span class="sr-only"></span> </a></li>
+           <!--  <li  id="clientListNavid" class="nav-item " ><a class="nav-link "
+           href="clientList">Client <span class="sr-only"></span> </a></li> -->
+           
+           <li id="clientListNavid" class="nav-item">
+    <a class="nav-link" href="#" onclick="submitClientListForm()">Client <span class="sr-only"></span></a>
+</li>
 
-                    <li id="reminderListNavid" class="nav-item "><a
+ <li id="reminderListNavid" class="nav-item "><a
+                        class="nav-link " href="#" onclick="submitReminderListForm()">Reminder  <span
+                            class="position-absolute1 ms-1 top-0 start-100 translate-middle1 badge rounded-pill bg-primary">
+                                ${todayCount} <span class="visually-hidden">unread
+                                    messages</span> <span class="sr-only"></span></a></li> 
+           
+
+                  <%--   <li id="reminderListNavid" class="nav-item "><a
                         class="nav-link " href="reminderList">Reminder  <span
                             class="position-absolute1 ms-1 top-0 start-100 translate-middle1 badge rounded-pill bg-primary">
                                 ${todayCount} <span class="visually-hidden">unread
-                                    messages</span> <span class="sr-only"></span></a></li>
+                                    messages</span> <span class="sr-only"></span></a></li> --%>
 
                     <!--  <li><a href="clientList">Client</a></li>
           <li><a href="reminderList">Reminder</a></li>
@@ -237,6 +252,49 @@
     <script src="js/main.js"></script>
 
 <script>
+
+function submitClientListForm() {
+    // Create a form dynamically and submit it as a POST request
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'clientList';  // Ensure this matches the URL in your @PostMapping
+
+    document.body.appendChild(form);
+    form.submit();  // Submit the form
+}
+
+function submitReminderListForm() {
+    // Create a form dynamically and submit it as a POST request
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'reminderList';  // Ensure this matches the URL in your @PostMapping
+
+    document.body.appendChild(form);
+    form.submit();  // Submit the form
+}
+
+
+function submitLeadListForm() {
+    // Create a form dynamically and submit it as a POST request
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'leadList';  // Ensure this matches the URL in your @PostMapping
+
+    document.body.appendChild(form);
+    form.submit();  // Submit the form
+}
+
+function submitTargetForm() {
+    // Create a form dynamically and submit it as a POST request
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'targetList';  // Ensure this matches the URL in your @PostMapping
+
+    document.body.appendChild(form);
+    form.submit();  // Submit the form
+}
+
+
 $(document).ready(function() {
     function fetchTodayReminders() {
         $.ajax({

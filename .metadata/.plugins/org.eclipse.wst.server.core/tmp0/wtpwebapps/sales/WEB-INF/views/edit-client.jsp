@@ -296,7 +296,7 @@
                          <div class="col-lg-12 col-md-12 col-sm-12">
                             <div class="form-group">
                                 <label class="form-label" for="editDepartmentId">Department</label>
-                                <select class="form-control form-select select2" id="editDepartmentId" name="departmentid">
+                                <select class="select2" id="editDepartmentId" name="departmentid">
                                     <option disabled selected>Select</option>
                                     <c:forEach items="${ departmentList}" var="d">
                                         <option value='${d.id}'>${d.departmentName}</option>
@@ -363,14 +363,21 @@
 	<script src="js/perfect-scrollbar.js"></script>
 		<script src="js/dataTables.js"></script>
 	<script src="js/dataTables.bootstrap5.js"></script>
-	<script src="js/menu.js"></script>
+	<script src="js/menu.js"></script>-->
 	<script src="js/select2.js"></script>
 	<script src="js/moment.min.js"></script>
-	<script src="js/bootstrap-datetimepicker.min.js"></script> -->
+	<script src="js/bootstrap-datetimepicker.min.js"></script> 
 
 	<script src="js/main.js"></script>
 
 	<script type="text/javascript">
+	
+	
+	$(document).ready(function() {
+		$('.select2').select2();
+	});
+
+	
 		function validateClientDetailsForm() {
 			var clientName = $("#clientName").val();
 			var clientNation = $("#clientNation").val();

@@ -70,20 +70,20 @@
                                           <div class="col-lg-3 col-md-6">
                                             <div class="form-group mb-0">
                                                 <label class="form-label" for="financialFilter1">Country</label> 
-                                                <select multiple name="financialFilter1"
+                                                <select multiple name="financialFilter1" disabled 
                                                     id="financialFilter1" class="form-control form-select  select2-multiple " >
-                                                     <option value="INDIA" selected>India</option> 
+                                                     <option value="INDIA" selected  >India</option> 
            														<!--  <option value="USA">USA</option>  -->
                                                 </select> <input type="hidden" id="financialFilterAppend1">
                                             </div>
                                         </div> 
                                         
-                                        <div class="col-lg-3 col-md-6">
+                                       <%--  <div class="col-lg-3 col-md-6">
                                             <div class="form-group mb-0">
                                                 <label class="form-label" for="zoneFilter">Zone</label>
                                                 <select
-                                                    id="zoneFilter" class="form-select form-control select2-multiple " multiple name="zoneFilter"
-                                                    onchange="getSelectedOptions(this,'zoneFilter')">
+                                                    id="zoneFilter" class="form-select form-control select2-multiple  " multiple name="zoneFilter"
+                                                    onchange="getSelectedOptions(this,'zoneFilter')" disabled>
 																<c:forEach items="${managerList}" var="manager">
 														<c:choose>
 															<c:when
@@ -92,7 +92,7 @@
 																	<c:forEach items="${zoneList}" var="d">
 																		<c:set var="isSelected" value="false" />
 																		<c:if test="${manager.zone == d.id}">
-																			<option data-id='${d.id}' value='${d.zoneName}'>${d.zoneName}</option>
+																			<option data-id='${d.id}' value='${d.zoneName}' selected    >${d.zoneName}</option>
 																		</c:if>
 																	</c:forEach>
 																</c:if>
@@ -119,7 +119,67 @@
 													</c:forEach>
                                                 </select> <input type="hidden" id="zoneFilterAppend">
                                             </div>
-                                        </div>
+                                        </div> --%>
+                                        
+                                        <div class="col-lg-3 col-md-6">
+    <div class="form-group mb-0">
+        <label class="form-label" for="zoneFilter">Zone</label>
+        
+        <!-- Determine if the select should be disabled based on role -->
+        <c:set var="isDisabled" value="false" />
+        <c:forEach items="${managerList}" var="manager">
+            <c:if test="${manager.id == userlogid}">
+                <c:choose>
+                    <c:when test="${manager.role == 'ZH' || manager.role == 'BDE'}">
+                         <c:set var="isDisabled" value="true" /> 
+                    </c:when>
+                </c:choose>
+            </c:if>
+        </c:forEach>
+
+        <select 
+            id="zoneFilter" 
+            class="form-select form-control select2-multiple"
+            multiple 
+            name="zoneFilter"
+            onchange="getSelectedOptions(this,'zoneFilter')"
+            ${isDisabled ? 'disabled' : ''}>
+            
+            <c:forEach items="${managerList}" var="manager">
+                <c:choose>
+                    <c:when test="${(manager.role == 'ZH' || manager.role == 'BDE')}">
+                        <c:if test="${manager.id == userlogid}">
+                            <c:forEach items="${zoneList}" var="d">
+                                <c:set var="isSelected" value="false" />
+                                <c:if test="${manager.zone == d.id}">
+                                    <option data-id='${d.id}' value='${d.zoneName}' selected>${d.zoneName}</option>
+                                </c:if>
+                            </c:forEach>
+                        </c:if>
+                    </c:when>
+
+                    <c:when test="${(manager.role == 'CH')}">
+                        <c:if test="${manager.id == userlogid}">
+                            <c:forEach items="${zoneList}" var="d">
+                                <c:set var="isSelected" value="false" />
+                                <option data-id='${d.id}' value='${d.zoneName}'>${d.zoneName}</option>
+                            </c:forEach>
+                        </c:if>
+                    </c:when>
+
+                    <c:otherwise>
+                        <script> console.log("other wise condition");</script>
+                        <option data-id='${d.id}' value='${d.zoneName}'>${d.zoneName}</option>
+                    </c:otherwise>
+                </c:choose>
+            </c:forEach>
+        </select> 
+        
+        <input type="hidden" id="zoneFilterAppend">
+    </div>
+</div>
+
+                                        
 
                                         <div class="col-lg-3 col-md-6">
                                             <div class="form-group mb-0">
@@ -251,25 +311,65 @@
                                 </div>
                             </div>
                         </div>
+                        
+                        <!-- <div class="d-flex justify-content-between mb-3">
+   			 Toggle between Bar Chart and My Chart
+   			 <button id="showBarChart" class="btn btn-primary">Show Bar Chart</button>
+    		<button id="showMyChart" class="btn btn-secondary">Show My Chart</button>
+					</div> -->
+
+				
+						   
+						   
+						   
                         <div class="row">
-                            <div class="col-xl-9 col-lg-12 col-md-12 mb-4">
+                            <div class="col-xl-8 col-lg-10 col-md-12 mb-4">
                                 <div class="card h-100">
                                     <div
                                         class="card-header d-flex align-items-center justify-content-between pb-0">
                                         <div class="card-title mb-0">
                                             <h5 class="mb-3">Statistics</h5>
                                         </div>
+                                        <div class="">
+    <div class="form-check form-switch ms-2">
+        <input class="form-check-input user-status-toggle" data-user-id="${r.id}" type="checkbox" role="switch" ${r.status eq 1 ? 'checked' : ''}>
+        <span class="status-text ms-2">${r.status eq 1 ? 'Active' : 'Inactive'}</span>
+    </div>
+</div>
+                                        
+                                        
                                     </div>
                                     <div class="card-body">
                                         <div class="chartBar1 mb-3">
-                                            <canvas id="barChart"  style="width: 100%;"></canvas>
+                                        <div  id="barChartContainer" >
+                                            <canvas id="barChart"  style="width: 100%; height:300px;"></canvas></div>
+                                            <div id="myChartContainer"  style="width: 100%; height:500px;">
+                                            <canvas id="myChart" ></canvas>
+                                            </div>
                                         </div>
 
                                     </div>
                                 </div>
                             </div>
-                        </div>
+							<%-- <div class="col-xl-5 col-lg-6 col-md-12 mb-4">
+								<div class="card h-100" id="myChartContainer">
+									<div
+										class="card-header d-flex align-items-center justify-content-between pb-0">
+										<div class="card-title mb-0">
+											<h5 class="mb-3 ">Statistics</h5>
+										</div>
+									</div>
+									<div class="card-body">
+										<div class="mb-3">
+											<canvas id="myChart"></canvas>
+										</div>
+									</div>
+								</div>
+							</div> --%>
+						</div>
                     </div>
+                    
+                    
                     <!-- / Content -->
 
                     <!-- Footer -->
@@ -299,6 +399,37 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="js/main.js"></script>
 <script type="text/javascript">
+
+ document.addEventListener('DOMContentLoaded', function () {
+	    // Get references to the switch input and the chart containers
+	    const toggleSwitch = document.querySelector('.user-status-toggle');
+	    const barChartContainer = document.getElementById('barChartContainer');
+	    const myChartContainer = document.getElementById('myChartContainer');
+	    const statusText = document.querySelector('.status-text');
+
+	    // Function to update the chart visibility based on the switch status
+	    function updateChartVisibility(isActive) {
+	        if (isActive) {
+	            barChartContainer.style.display = 'block';
+	            myChartContainer.style.display = 'none';
+	            statusText.textContent = 'Bar Chart';
+	        } else {
+	            barChartContainer.style.display = 'none';
+	            myChartContainer.style.display = 'block';
+	            statusText.textContent = 'Line Chart';
+	        }
+	    }
+
+	    // Initial load: Set chart visibility based on the initial switch status
+	    updateChartVisibility(toggleSwitch.checked);
+
+	    // Event listener to handle the switch toggle
+	    toggleSwitch.addEventListener('change', function () {
+	        updateChartVisibility(this.checked);
+	    });
+	});
+ 
+
         $(document).ready(function() {
             $('.select2-multiple').select2({
                 placeholder: "Please select"
@@ -357,8 +488,9 @@
                             borderWidth: 0.5
                         }]
                     },
-                    options: {
+                   /*  options: {
                         maintainAspectRatio: false,
+                        responsive: true,
                         scales: {
                             y: {
                                 beginAtZero: true,
@@ -369,6 +501,55 @@
                                     }
                                 }
                             }
+                        }
+                    } */
+                    
+                    options: {
+                        maintainAspectRatio: false,
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function (value, index, values) {
+                                        return value + '  ';
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                onClick: (e, legendItem, legend) => {
+                                    const datasetIndex = legendItem.datasetIndex;
+                                    const chart = legend.chart;
+                                    const meta = chart.getDatasetMeta(datasetIndex);
+                                    const allOthersHidden = chart.data.datasets.every((dataset, index) => {
+                                        const metaOther = chart.getDatasetMeta(index);
+                                        return index === datasetIndex ? !metaOther.hidden : metaOther.hidden;
+                                    });
+
+                                    if (allOthersHidden) {
+                                        // If the clicked dataset is the only visible one, show all datasets
+                                        chart.data.datasets.forEach((dataset, index) => {
+                                            const metaOther = chart.getDatasetMeta(index);
+                                            metaOther.hidden = false; // Show all datasets
+                                        });
+                                    } else {
+                                        // Otherwise, show only the clicked dataset and hide others
+                                        chart.data.datasets.forEach((dataset, index) => {
+                                            const metaOther = chart.getDatasetMeta(index);
+                                            if (index === datasetIndex) {
+                                                metaOther.hidden = metaOther.hidden === null ? false : null; // Toggle visibility
+                                            } else {
+                                                metaOther.hidden = true; // Hide other datasets
+                                            }
+                                        });
+                                    }
+
+                                    chart.update();
+                                }
+                            },
                         }
                     }
                 });
@@ -464,15 +645,23 @@
 
         // Update the chart and cards
         updateChartAndCards();
+        updateLineChart();
+
     }
 
     // Run on page load
     $(window).on('load', function() {
         // Initialize chart and cards with default values or initial filters
         updateChartAndCards();
+        updateLineChart();
+
     });
     
     
+    $(document).ready(function () {
+        // Trigger zoneFilter change on page load
+        $('#zoneFilter').trigger('change');
+        
     $('#zoneFilter').change(function () {
     	  var selectedOptions = $(this).find(':selected');
     	    var selectedZones = selectedOptions.map(function() {
@@ -495,7 +684,6 @@
                 bdeFilter.empty();
 
                 console.log('userlogid ss :', userlogid);
-
              // Flag to check if user BDE is appended
                 var userBDEAppended = false;
              
@@ -503,22 +691,36 @@
                 $.each(response, function (index, bde) {
                     if (bde.role === "BDE" && bde.id === userlogid) {
                         bdeFilter.append('<option value="' + bde.firstName + '">' + bde.firstName + ' ' + bde.lastName + '</option>');
+                        var selectedBDE = bdeFilter.find('option').first(); // Or apply logic to select based on zone or user preference
+                        selectedBDE.prop('selected', true);
                         userBDEAppended = true; // Mark that the user's BDE has been appended
+                       
                     }
                 });
+                bdeFilter.trigger('change');
                 
                 if (!userBDEAppended) {
                     $.each(response, function (index, bde) {
                         bdeFilter.append('<option value="' + bde.firstName + '">' + bde.firstName + ' ' + bde.lastName + '</option>');
                     });
                 }
+                bdeFilter.trigger('change');
+              
+                 if (userBDEAppended) {
+                    bdeFilter.prop('disabled', true); // Disable the field
+                } else {
+                    bdeFilter.prop('disabled', false); // Enable the field for non-BDE users
+                } 
                 
+                 bdeFilter.trigger('change');
+
             },
             error: function (xhr, status, error) {
                 console.error('Error fetching BDEs:', error);
                 // Handle error
             }
         });
+    });
     });
 				
     $(document).ready(function() {
@@ -527,9 +729,155 @@
         if ($financialFilter.length && $financialFilter.find('option:selected').length > 0) {
             $financialFilter.trigger('change');
         }
+        
+        var $zoneFilter = $('#zoneFilter');
+        if ($zoneFilter.length && $zoneFilter.find('option:selected').length > 0) {
+            $zoneFilter.trigger('change');
+        } 
     });
 
 </script>
 
+ <script>
+    var year = [];
+    var zone = [];
+    var bde = [];
+    var myChart = null;
+
+    // Function to update chart with selected filter values
+    function updateLineChart() {
+    	 $.ajax({
+             url: 'getChartData',
+             type: 'GET',
+             dataType: 'json',
+             data: {
+                 "year": year,
+                 "zone": zone,
+                 "bde": bde
+             },
+            success: function(data) {
+                console.log('Received chart data:', data);
+
+                // Initialize the chart
+                var ctx = document.getElementById('myChart').getContext('2d');
+
+                // Destroy existing chart instance if it exists
+                if (myChart !== null) {
+                    myChart.destroy();
+                }
+
+                myChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.labels,  // Dynamic labels based on the data
+                        datasets: [{
+                                label: 'Target',
+                                data: data.targetData,  // Dynamic data for Target
+                                backgroundColor: 'rgba(75, 192, 192, 0.8)',
+                                borderColor: 'rgba(75, 192, 192, 1)',
+                                fill: false,
+                                tension: 0.1
+                            },
+                            {
+                                label: 'Won',
+                                data: data.wonData,  // Dynamic data for Won
+                                backgroundColor: 'rgba(255, 205, 86, 0.8)',
+                                borderColor: 'rgba(255, 205, 86, 1)',
+                                fill: false,
+                                tension: 0.1
+                            },
+                            {
+                                label: 'Lost',
+                                data: data.lostData,  // Dynamic data for Lost
+                                backgroundColor: 'rgba(255, 99, 132, 0.8)',
+                                borderColor: 'rgba(255, 99, 132, 1)',
+                                fill: false,
+                                tension: 0.1
+                            }
+                        ]
+                    },
+                   /*  options: {
+                        layout: {
+                            responsive: true,
+                            maintainAspectRatio: false
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value, index, values) {
+                                        return value + '  ';
+                                    }
+                                }
+                            }
+                        }
+                    } */
+                    
+                    options: {
+                        maintainAspectRatio: false,
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function (value, index, values) {
+                                        return value + '  ';
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                onClick: (e, legendItem, legend) => {
+                                    const datasetIndex = legendItem.datasetIndex;
+                                    const chart = legend.chart;
+                                    const meta = chart.getDatasetMeta(datasetIndex);
+                                    const allOthersHidden = chart.data.datasets.every((dataset, index) => {
+                                        const metaOther = chart.getDatasetMeta(index);
+                                        return index === datasetIndex ? !metaOther.hidden : metaOther.hidden;
+                                    });
+
+                                    if (allOthersHidden) {
+                                        // If the clicked dataset is the only visible one, show all datasets
+                                        chart.data.datasets.forEach((dataset, index) => {
+                                            const metaOther = chart.getDatasetMeta(index);
+                                            metaOther.hidden = false; // Show all datasets
+                                        });
+                                    } else {
+                                        // Otherwise, show only the clicked dataset and hide others
+                                        chart.data.datasets.forEach((dataset, index) => {
+                                            const metaOther = chart.getDatasetMeta(index);
+                                            if (index === datasetIndex) {
+                                                metaOther.hidden = metaOther.hidden === null ? false : null; // Toggle visibility
+                                            } else {
+                                                metaOther.hidden = true; // Hide other datasets
+                                            }
+                                        });
+                                    }
+
+                                    chart.update();
+                                }
+                            },
+                        }
+                    }
+
+                	  
+                	  
+                });
+            }
+        });
+    }
+    
+
+  </script>  
+
+<script>
+   $(document).ready(function(){
+       $(".active").removeClass("active");
+       $("#dashboardNavid").addClass("active");
+    });
+  </script>
+  
 </body>
 </html>

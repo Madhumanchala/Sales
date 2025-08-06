@@ -51,7 +51,7 @@
 										<div class="right-nav ">
 											<ul>
 												<li><a class="btn btn-secondary add-new btn-primary"
-													href="leadList"><i class="bx bx-arrow-back me-1"></i>
+													 onclick="submitLeadListForm()" ><i class="bx bx-arrow-back me-1"></i>
 														Back </a></li>
 											</ul>
 										</div>
@@ -85,11 +85,11 @@
 												<div class="col-lg-6 col-md-6 col-sm-6">
 													<div class="form-group">
 														<label class="form-label" for="clientManager">Client
-															Manager </label> <span class="addClient" data-bs-toggle="modal"
+															Manager </label> <!-- <span class="addClient" data-bs-toggle="modal"
 															data-bs-target="#addClientManagermodal"> <a
 															href="#"> <i class="bx bx-plus"></i> Client Manager
 														</a>
-														</span> <select class="form-control form-select select2"
+														</span>  --><select class="form-control form-select select2"
 															id="clientManager" name="clientManagerId" onchange="removewaring()">
 															<option disabled selected>Select</option>
 														</select>
@@ -104,13 +104,14 @@
 															id="leadName" name="leadName" onkeyup="removewaring()"
 															placeholder="Enter lead Name" />
 															<span id="leadName-span"></span>
+																<div id="suggestion"></div>
 													</div>
 												</div>
 												
 												<div class="col-lg-6 col-md-6 col-sm-6">
 													<div class="form-group">
 														<label class="form-label" for="budget">Budget </label> <input
-															type="text" class="form-control" id="budget" onkeyup="removewaring()"
+															type="text" class="form-control" maxlength="10" id="budget" onkeyup="removewaring()"
 															name="budget" placeholder="Enter Budget" />
 															<span id="budget-span"></span>
 															
@@ -121,7 +122,7 @@
 													<div class="form-group">
 														<label class="form-label" for="client">Project-Type </label> 
 														 <select
-															class="form-control form-select select2 clientDropDown"
+															class="select2"
 															id="projectType" name="projectType" onchange="removewaring()">
 															<option disabled selected>Select</option>
 
@@ -150,6 +151,7 @@
 														<textarea id="description" name="description"
 															maxlength="500" class="form-control"></textarea>
 															<span id="description-span"></span>
+																<div id="suggestion1"></div>
 													</div>
 												</div>
 
@@ -186,6 +188,7 @@
 															<textarea id="Remark" name="reminder.remark" onkeyup="removewaring()"
 															maxlength="200" class="form-control"></textarea>
 															<span id="Remark-span"></span>
+																<div id="suggestion99"></div>
 														</div>
 													</div>
 												</div>
@@ -293,11 +296,12 @@
 
 							<div class="col-lg-12 col-md-12 col-sm-12">
 								<div class="form-group">
-									<label class="form-label" for="Client">Client</label> <select
+									<label class="form-label" for="Client">Client</label> 
+									<select
 										class="form-control form-select select2 clientDropDown"
 										name="clientid" id="clientManagerClient">
 										<option disabled selected>Select</option>
-										<c:forEach items="${ clientList}" var="c">
+										<c:forEach items="${clientList}" var="c">
 											<option value='${c.id}'>${c.clientName }</option>
 										</c:forEach>
 									</select>
@@ -334,8 +338,8 @@
 							</div>
 							<div class="col-lg-12 col-md-12 col-sm-12">
 								<div class="form-group">
-									<label class="form-label" for="department">Department
-										ID</label> <select class="form-control form-select select2"
+									<label class="form-label" for="department">DepartmentID</label> 
+									<select class="form-control form-select select2"
 										id="departmentid" name="departmentid">
 										<option disabled selected>Select</option>
 										<c:forEach items="${ departmentList}" var="d">
@@ -370,8 +374,7 @@
 					<p id="clientManagerMessage"></p>
 				</div>
 				<div class="modal-footer justify-content-center">
-					<!-- <button class="btn btn-primary"
-						onClick="handleClick(event)">OK</button> -->
+					 <button type="button" class="btn btn-primary" onClick="window.location.reload();">OK</button>
 				</div>
 			</div>
 		</div>
@@ -385,10 +388,10 @@
 	<script src="js/bootstrap.js"></script>
 	<script src="js/helpers.js"></script>
 	<script src="js/perfect-scrollbar.js"></script>
-	<script src="js/menu.js"></script>
+	<script src="js/menu.js"></script> -->
 	<script src="js/select2.js"></script>
 	<script src="js/moment.min.js"></script>
-	<script src="js/bootstrap-datetimepicker.min.js"></script> -->
+	<script src="js/bootstrap-datetimepicker.min.js"></script> 
 
 	<script src="js/main.js"></script>
 	
@@ -400,6 +403,18 @@
 </script>
 
 <script type="text/javascript">
+
+function submitLeadListForm() {
+    // Create a form dynamically to submit the POST request
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'leadList';  // The URL where the POST request should go
+
+    document.body.appendChild(form); // Add the form to the document body
+    form.submit();  // Submit the form to trigger the POST request
+}
+
+
 		$(function() {
 			$('#remainderDate1').datetimepicker({
 				defaultDate : new Date(),
@@ -408,7 +423,7 @@
 			});
 		});
 	</script>
-	<script type="text/javascript">
+	<!-- <script type="text/javascript">
 		$(function() {
 			$('#timeline').datetimepicker({
 				defaultDate : new Date(),
@@ -416,7 +431,7 @@
 				   minDate: new Date()
 			});
 		});
-	</script>
+	</script> -->
 	<script>
 		function toggleRemainderFields() {
 			var remainderFields = document.getElementById("remainderFields");
@@ -514,72 +529,171 @@
 	</script>
 		
 		<script>
+	
 		function validateLeadDetails() {
-			var client = $("#client").val();
-			var clientManager = $("#clientManager").val();
-			var budget = $("#budget").val();
-			var projectType = $("#projectType").val();
-			var leadName = $("#leadName").val();
-			var description = $("#description").val();
-			var remainderDate1 = $("#remainderDate1").val();
-			var leadRemark = $("#leadRemark").val();
-			var timeline = $("#timeline").val();
-			var Remark = $("#Remark").val(); 
+		    var client = $("#client").val();
+		    var clientManager = $("#clientManager").val();
+		    var budget = $("#budget").val();
+		    var projectType = $("#projectType").val();
+		    var leadName = $("#leadName").val();
+		    var description = $("#description").val();
+		    var remainderDate1 = $("#remainderDate1").val();
+		    var leadRemark = $("#leadRemark").val();
+		    var timeline = $("#timeline").val();
+		    var Remark = $("#Remark").val();
 
-			var isReminderSet = $("#remainderCheckbox").is(":checked");
+		    var isReminderSet = $("#remainderCheckbox").is(":checked");
 
-			if (client == null || client == "") {
-				  document.getElementById("clientName-span").innerHTML = "Please Select Client ";
-	                document.getElementById("clientName-span").style.color = "Red";
-				return false;
-			} else if (clientManager == null || clientManager == "") {
-				  document.getElementById("clientManager-span").innerHTML = "Please Select Client Manager ";
-	                document.getElementById("clientManager-span").style.color = "Red";
-				return false;
-			}
-			else if (leadName == null || leadName == "") {
-				  document.getElementById("leadName-span").innerHTML = "Please Enter Lead Name";
-	                document.getElementById("leadName-span").style.color = "Red";
-				return false;
-			}else if (budget == null || budget == "") {
-				  document.getElementById("budget-span").innerHTML = "Please Enter Budget";
-	                document.getElementById("budget-span").style.color = "Red";
-				return false;
-			} else if (!/^\d+$/.test(budget)) {
-				  document.getElementById("budget-span").innerHTML = "Please Enter Budget";
-	                document.getElementById("budget-span").style.color = "Red";
-				return false;
-			} else if (projectType == null || projectType == "") {
-				  document.getElementById("projectType-span").innerHTML = "Please Select project type";
-	                document.getElementById("projectType-span").style.color = "Red";
-				return false;
-			} 
-			else if (timeline == null || timeline == "") {
-				  document.getElementById("timeline-span").innerHTML = "Please Select Timeline";
-	                document.getElementById("timeline-span").style.color = "Red";
-				return false;
-			}
-			else if (description == null || description == "") {
-				  document.getElementById("description-span").innerHTML = "Please Enter Description";
-	                document.getElementById("description-span").style.color = "Red";
-				return false;
-			} else if (description.length > 500) {
-				  document.getElementById("description-span").innerHTML = "Please Enter Description less than 500";
-	                document.getElementById("description-span").style.color = "Red";
-				return false;
-			} else if (isReminderSet && (Remark == null || Remark == "")) {
-				  document.getElementById("Remark-span").innerHTML = "Please Enter Remark";
-	                document.getElementById("Remark-span").style.color = "Red";
-		        return false;
-		    } else if (isReminderSet && Remark.length > 200) {
-		    	  document.getElementById("Remark-span").innerHTML = "Please Enter Remark less than 200";
-	                document.getElementById("Remark-span").style.color = "Red";
-		        return false;
+		    // Clear all error messages before starting new validation
+		    var isValid = true;
+		    
+		    
+		    $(".error-message").text("");
+
+		    // Validate client
+		    if (client == null || client == "") {
+		        document.getElementById("clientName-span").innerHTML = "Please Select Client";
+		        document.getElementById("clientName-span").style.color = "Red";
+		        isValid = false;
+		    }
+
+		    // Validate client manager
+		    if (clientManager == null || clientManager == "") {
+		        document.getElementById("clientManager-span").innerHTML = "Please Select Client Manager";
+		        document.getElementById("clientManager-span").style.color = "Red";
+		        isValid = false;
+		    }
+
+		    // Validate lead name
+		    if (leadName == null || leadName == "") {
+		        document.getElementById("leadName-span").innerHTML = "Please Enter Lead Name";
+		        document.getElementById("leadName-span").style.color = "Red";
+		        isValid = false;
+		    }
+
+		    // Validate budget
+		    if (budget == null || budget == "") {
+		        document.getElementById("budget-span").innerHTML = "Please Enter Budget";
+		        document.getElementById("budget-span").style.color = "Red";
+		        isValid = false;
 		    } 
-			return true;
-		}
 
-		</script>
+		    // Validate project type
+		    if (projectType == null || projectType == "") {
+		        document.getElementById("projectType-span").innerHTML = "Please Select Project Type";
+		        document.getElementById("projectType-span").style.color = "Red";
+		        isValid = false;
+		    }
+
+		    // Validate timeline
+		    if (timeline == null || timeline == "") {
+		        document.getElementById("timeline-span").innerHTML = "Please Select Timeline";
+		        document.getElementById("timeline-span").style.color = "Red";
+		        isValid = false;
+		    }
+
+		    // Validate description
+		    if (description == null || description == "") {
+		        document.getElementById("description-span").innerHTML = "Please Enter Description";
+		        document.getElementById("description-span").style.color = "Red";
+		        isValid = false;
+		    } else if (description.length > 500) {
+		        document.getElementById("description-span").innerHTML = "Description should be less than 500 characters";
+		        document.getElementById("description-span").style.color = "Red";
+		        isValid = false;
+		    }
+
+		    // Validate remark for reminder
+		    if (isReminderSet && (Remark == null || Remark == "")) {
+		        document.getElementById("Remark-span").innerHTML = "Please Enter Remark";
+		        document.getElementById("Remark-span").style.color = "Red";
+		        isValid = false;
+		    } else if (isReminderSet && Remark.length > 200) {
+		        document.getElementById("Remark-span").innerHTML = "Remark should be less than 200 characters";
+		        document.getElementById("Remark-span").style.color = "Red";
+		        isValid = false;
+		    }
+
+		    // Return false if validation fails
+		    if (!isValid) {
+		        return false;
+		    }
+
+		    // If everything is valid, return true
+		    return true;
+		}
+		
+		
+		
+		// Add event listeners to clear error messages when user types in the field
+		$("#client").on('input', function () {
+		    if ($("#client").val() !== "") {
+		        document.getElementById("clientName-span").innerHTML = "";
+		        $(this).select2('close');
+		    }
+		});
+		$("#clientManager").on('input', function () {
+		    if ($("#clientManager").val() !== "") {
+		        document.getElementById("clientManager-span").innerHTML = "";
+		        $(this).select2('close');
+		    }
+		});
+		$("#leadName").on('input', function () {
+		    if ($("#leadName").val() !== "") {
+		        document.getElementById("leadName-span").innerHTML = "";
+		    }
+		});
+		$("#budget").on('input', function () {
+		    if ($("#budget").val() !== "") {
+		        document.getElementById("budget-span").innerHTML = "";
+		    }
+		});
+		$("#projectType").on('input', function () {
+		    if ($("#projectType").val() !== "") {
+		        document.getElementById("projectType-span").innerHTML = "";
+		        $(this).select2('close');
+		    }
+		});
+		$("#timeline").on('input', function () {
+		    if ($("#timeline").val() !== "") {
+		        document.getElementById("timeline-span").innerHTML = "";
+		    }
+		});
+		$("#description").on('input', function () {
+		    if ($("#description").val() !== "") {
+		        document.getElementById("description-span").innerHTML = "";
+		    }
+		});
+		$("#Remark").on('input', function () {
+		    if ($("#Remark").val() !== "") {
+		        document.getElementById("Remark-span").innerHTML = "";
+		    }
+	
+		});
+		
+		
+		
+		 function showError(spanId, message) {
+		        $("#" + spanId).text(message).css("color", "red").addClass("error-message");
+		    }
+		 
+		 function clearError(spanId) {
+		        $("#" + spanId).text("").removeClass("error-message");
+		    }
+
+		 
+		 $(".form-control").on("input", function () {
+		        var fieldId = $(this).attr("id");
+		        $("#" + fieldId + "-span").text("");
+		        
+		    });
+		 
+		 function removeWarnings() {
+		        $(".error-message").text("");
+		    }
+		 
+
+			</script>
 		<script>
 		function saveClienManagertDetails() {
 
@@ -603,14 +717,14 @@
 				data : JSON.stringify(loginFormObjectt),
 				success : function(result) {
 					// when call is sucessfull
-					alert("Client Manager Saved!")
-	            	  showNotificationModal('Client Manager Saved!');
+				//	alert("Client Manager Saved!")
+				 $('#addClientManagermodal').modal('hide');
+	           showNotificationModal('Client Manager Saved!');
 
-					$("#closeAddClientManagermodal").click();
-					$("#client").select2().val($("#clientManagerClient").val())
-							.trigger("change");
-					$("form#clientManagerDetailsForm").trigger("reset");
-					$("#clientManagerDetailsForm select").trigger("change");
+				//	$("#closeAddClientManagermodal").click();
+					//$("#client").select2().val($("#clientManagerClient").val()).trigger("change");
+				//	$("form#clientManagerDetailsForm").trigger("reset");
+					//$("#clientManagerDetailsForm select").trigger("change");
 
 					// 					  $("#clientManager").append($("<option />").val(result.id).text(result.managername));
 					//    	 		       $dropdown.append($("<option />").val(val.id).text(val.managername));
@@ -662,6 +776,254 @@
 	</script>
 	
 	<script>
+	
+	
+	  
+	  /* ======================================javascript================================================================= */
+	  
+	  
+	$("#leadName").on("input", function() {
+  var name = $(this).val();
+  var namePattern = /^[a-zA-Z\s]*$/;
+  var maxLength = 30;
+  var cleanedName = name.replace(/[^a-zA-Z\s]/g, '');
+
+  if (name !== cleanedName) {
+      $(this).val(cleanedName);
+      $("#suggestion")
+          .text("Please Enter Valid Lead name.")
+          .css("color", "red");
+      clearSuggestion();
+  } else if (cleanedName.length > maxLength) {
+      $(this).val(cleanedName.substring(0, maxLength));
+      $("#suggestion")
+          .text("Max 30 characters allowed.")
+          .css("color", "red");
+      clearSuggestion();
+  } else {
+      $("#suggestion").text("");
+  }
+
+  function clearSuggestion() {
+      setTimeout(function() {
+          $("#suggestion").text(""); // Clears the suggestion message after 3 seconds
+      }, 3000); 
+  }
+});
+
+	  
+	  
+	$("#Remark")
+  .on("input", function() {
+      var name = $(this).val();
+      var namePattern = /^[a-zA-Z\s]*$/;
+      var maxLength = 200;
+      var cleanedName = name.replace(/[^a-zA-Z\s]/g, '');
+
+      if (name !== cleanedName) {
+          $(this).val(cleanedName);
+          $("#suggestion99")
+              .text("Only alphabets (A-Z, a-z) and spaces are allowed.")
+              .css("color", "red");
+          clearSuggestion();
+      } else if (cleanedName.length > maxLength) {
+          $(this).val(cleanedName.substring(0, maxLength));
+          $("#suggestion99")
+              .text("Max 200 characters allowed.")
+              .css("color", "red");
+          clearSuggestion();
+      } else {
+          $("#suggestion99").text("");
+      }
+
+      function clearSuggestion() {
+          setTimeout(function() {
+              $("#suggestion99").text(""); // Clears the suggestion message after 3 seconds
+          }, 3000); 
+      }
+  });
+
+	  
+	  $(function() {
+			
+		    var currentDate = new Date();
+		    var minDate = new Date();
+		    var maxDate = new Date();
+		    
+		    
+		    minDate.setDate(currentDate.getDate() - 7);
+		    
+		    
+		    maxDate.setDate(currentDate.getDate() + 341);
+		    
+		    
+		    $('#timeline').datetimepicker({
+		        defaultDate: currentDate,  
+		        format: 'DD/MM/YYYY',  
+		        minDate: minDate,  
+		        maxDate: maxDate   
+		    });
+
+		    
+		    $('#timeline').on('keydown', function(e) {
+		        e.preventDefault();
+		    });
+		});
+	  
+	  
+	  $("#description")
+	    .on("input", function() {
+	        var name = $(this).val();
+	        var namePattern = /^[a-zA-Z0-9\s]*$/;
+	        var maxLength = 300;
+	        var cleanedName = name.replace(/[^a-zA-Z0-9\s]/g, '');
+
+	        if (name !== cleanedName) {
+	            $(this).val(cleanedName);
+	            $("#suggestion1")
+	                .text("Only alphabets (A-Z, a-z) and spaces are allowed.")
+	                .css("color", "red");
+	            clearSuggestion();
+	        } else if (cleanedName.length > maxLength) {
+	            $(this).val(cleanedName.substring(0, maxLength));
+	            $("#suggestion1")
+	                .text("Max 300 characters allowed.")
+	                .css("color", "red");
+	            clearSuggestion();
+	        } else {
+	            $("#suggestion1").text("");
+	        }
+
+	        function clearSuggestion() {
+	            setTimeout(function() {
+	                $("#suggestion1").text(""); // Make sure to clear the correct suggestion
+	            }, 5000); 
+	        }
+	    });
+	  
+		 
+		$("#managername").on("input", function() {
+		    var name = $(this).val();
+		    var namePattern = /^[a-zA-Z\s]*$/;
+		    var maxLength = 30;
+
+		    var cleanedName = name.replace(/[^a-zA-Z\s]/g, '');
+		    function clearSuggestion() {
+		        setTimeout(function() {
+		            $("#suggestion3").text("");
+		        }, 5000); 
+		    }
+
+		    
+		    if (name !== cleanedName) {
+		        $(this).val(cleanedName);
+		        $("#suggestion3")
+		            .text("Only alphabets (A-Z, a-z) and spaces are allowed.")
+		            .css("color", "red");
+		        clearSuggestion();
+		    } 
+		    
+		    else if (cleanedName.length > maxLength) {
+		        $(this).val(cleanedName.substring(0, maxLength));
+		        $("#suggestion3")
+		            .text("Max 30 characters allowed.")
+		            .css("color", "red");
+		        clearSuggestion();
+		    } 
+		    else {
+		        $("#suggestion3").text("");
+		    }
+		});
+		
+	    
+	    
+		$("#mobileno").on("input", function () {
+		    var mobileNumber = $(this).val();
+
+		    // Remove non-numeric characters
+		    var cleanedNumber = mobileNumber.replace(/\D/g, '');
+
+		    // Limit to exactly 10 digits
+		    if (cleanedNumber.length > 10) {
+		        cleanedNumber = cleanedNumber.substring(0, 10);
+		    }
+
+		    // Set cleaned number back to input field
+		    $(this).val(cleanedNumber);
+		    $("#suggestion4").text(""); // Clear error message
+
+		    if (cleanedNumber.length < 10) {
+		        $("#suggestion4").text("").css("color", "red");
+		        clearSuggestion("suggestion4");
+		    } else if (!/^[6789]\d{9}$/.test(cleanedNumber)) {
+		        $("#suggestion4").text("Phone number must start with 6, 7, 8, or 9.").css("color", "red");
+		        clearSuggestion("suggestion4");
+		    }
+		});
+	    
+	    
+	    
+	    
+	    $("#designation")
+		.on(
+				"input",
+				function() {
+					var name = $(this).val();
+					var namePattern = /^[a-zA-Z\s]*$/;
+					var maxLength = 45;
+					var cleanedName = name.replace(/[^a-zA-Z\s]/g, '');
+					if (name !== cleanedName) {
+						$(this).val(cleanedName);
+						$("#suggestion5")
+								.text(
+										"Only alphabets (A-Z, a-z) and spaces are allowed.")
+								.css("color", "red");
+					} else if (cleanedName.length > maxLength) {
+						$(this)
+								.val(
+										cleanedName.substring(0,
+												maxLength));
+						$("#suggestion5").text(
+								"Max 45 characters allowed.").css(
+								"color", "red");
+					} else {
+						$("#suggestion5").text("");
+					}
+					setTimeout(function() {
+						$("#suggestion5").text("");
+					}, 3000);
+				});
+	    
+	    
+	    $("#Remark").on("input", function () {
+	        var remark = $(this).val();
+	        var maxLength = 50;
+	        
+	        // Allowed characters: letters, numbers, whitespace, and . , ? ! ' ( ) -
+	        var cleanedRemark = remark.replace(/[^a-zA-Z()\s]/g, '');      // Remove leading and trailing spaces
+
+	        // If cleanedRemark is different, update the field and show suggestion
+	        if (remark !== cleanedRemark) {
+	            $(this).val(cleanedRemark);
+	            $("#suggestion99")
+	                .text("Only letters, numbers, spaces, and . , ? ! ' ( ) - are allowed.")
+	                .css("color", "red");
+	            clearSuggestion("suggestion99");
+	        }
+	        // Enforce maximum length of 35 characters
+	        else if (cleanedRemark.length > maxLength) {
+	            $(this).val(cleanedRemark.substring(0, maxLength));
+	            $("#suggestion99")
+	                .text("Max 35 characters allowed. You entered " + cleanedRemark.length + " characters.")
+	                .css("color", "red");
+	            clearSuggestion("suggestion99");
+	        } else {
+	            $("#suggestion99").text(""); // Clear any error message if valid
+	        }
+	    });
+
+	    
+	
 		function validateClientManagerDetailsForm() {
 			var clientManagerClient = $("#clientManagerClient").val();
 			var managername = $("#managername").val();
@@ -694,7 +1056,6 @@
 			} else if (emailId.length > 50) {
 				alert("Max length for EmailId is 50");
 				return false;
-
 			} else if (designation == null || designation == "") {
 				alert("Invalid Designation")
 				return false;
@@ -709,7 +1070,7 @@
 		}
 	
 		
-		  function removewaring() {
+		  /* function removewaring() {
 	            document.getElementById("clientName-span").innerHTML = "";
 	            document.getElementById("clientManager-span").innerHTML = "";
 	            document.getElementById("leadName-span").innerHTML = "";
@@ -719,7 +1080,7 @@
 	            document.getElementById("description-span").innerHTML = "";
 	            document.getElementById("remainderDate1-span").innerHTML = "";
 	            document.getElementById("Remark-span").innerHTML = "";
-	        }
+	        } */
 
 	</script>
 	

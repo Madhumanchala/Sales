@@ -142,7 +142,7 @@
 												<div class="col-lg-6 col-md-6 col-sm-6">
 													<div class="form-group">
 														<label class="form-label" for="department">Department
-															</label> <select class="form-control form-select select2"
+															</label> <select class="select2"
 															id="departmentid" onkeyup="removewaring()"
 															name="clientManagerDetails.departmentid">
 															<option disabled selected>Select</option>
@@ -189,14 +189,20 @@
 	<script src="js/bootstrap.js"></script>
 	<script src="js/helpers.js"></script>
 	<script src="js/perfect-scrollbar.js"></script>
-	<script src="js/menu.js"></script>
+	<script src="js/menu.js"></script> -->
+	
 	<script src="js/select2.js"></script>
 	<script src="js/moment.min.js"></script>
 	<script src="js/bootstrap-datetimepicker.min.js"></script>
-
-	<script src="js/main.js"></script>-->
-
+	<script src="js/main.js"></script>
 	<script type="text/javascript">
+	
+	
+	
+	$(document).ready(function() {
+		$('.select2').select2();
+	});
+	
 		function validateClientDetailsForm() {
 			var clientName = $("#clientName").val();
 			var clientNation = $("#clientNation").val();
